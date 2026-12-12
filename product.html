@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Discover the details of your favourite VELORA luxury fashion and lifestyle pieces. Explore timeless design, refined elegance and contemporary style."
+    >
+
+    <meta name="theme-color" content="#f8f6f1">
+
+    <title>Product Details | VELORA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <p>Discover timeless luxury. Welcome to VELORA.</p>
+    </div>
+
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <div class="header-inner">
+
+            <a href="index.html" class="logo" aria-label="VELORA homepage">
+                VELORA
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="mainNav"
+            >
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+
+                <a href="shop.html">Shop</a>
+
+                <a href="about.html">Our Story</a>
+
+                <a href="contact.html">Contact</a>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <a href="cart.html" class="cart-link" aria-label="Shopping bag">
+                    Bag
+                    <span id="cartCount" class="cart-count">0</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN PRODUCT CONTENT -->
+    <main>
+
+        <!-- BREADCRUMB -->
+        <section class="section product-breadcrumb">
+
+            <nav aria-label="Breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <span aria-hidden="true">/</span>
+
+                <a href="shop.html">Shop</a>
+
+                <span aria-hidden="true">/</span>
+
+                <span aria-current="page">Product Details</span>
+
+            </nav>
+
+        </section>
+
+
+        <!-- PRODUCT DETAILS
+             JavaScript dynamically inserts the selected product here. -->
+        <section class="section product-details-section">
+
+            <div id="productDetail">
+
+                <div class="loading-state">
+
+                    <p>Loading product details...</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RELATED PRODUCTS -->
+        <section class="section related-products-section">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">COMPLETE YOUR COLLECTION</p>
+
+                <h2>You May Also Love</h2>
+
+                <p>
+                    Discover more pieces selected to complement
+                    your personal style.
+                </p>
+
+            </div>
+
+            <div
+                class="product-grid"
+                id="relatedProducts"
+                aria-live="polite"
+            >
+
+                <!-- Related products are rendered by script.js -->
+
+            </div>
+
+        </section>
+
+
+        <!-- BRAND EXPERIENCE -->
+        <section class="editorial-banner">
+
+            <div class="editorial-content">
+
+                <p class="eyebrow">THE VELORA EXPERIENCE</p>
+
+                <h2>Elegance in Every Detail.</h2>
+
+                <p>
+                    Discover a considered collection created
+                    to celebrate confidence, individuality
+                    and timeless style.
+                </p>
+
+                <a href="shop.html" class="button button-light">
+                    Explore the Collection
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER BENEFITS -->
+        <section class="section benefits-section">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">OUR PROMISE</p>
+
+                <h2>A Refined Shopping Experience</h2>
+
+            </div>
+
+            <div class="benefits-grid">
+
+                <article class="benefit-card">
+
+                    <h3>Timeless Design</h3>
+
+                    <p>
+                        Discover pieces inspired by enduring
+                        elegance and contemporary fashion.
+                    </p>
+
+                </article>
+
+                <article class="benefit-card">
+
+                    <h3>Thoughtful Selection</h3>
+
+                    <p>
+                        Explore a curated collection of
+                        fashion and lifestyle essentials.
+                    </p>
+
+                </article>
+
+                <article class="benefit-card">
+
+                    <h3>Personal Expression</h3>
+
+                    <p>
+                        Find pieces that reflect your
+                        individuality and confidence.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="footer-logo">
+                    VELORA
+                </a>
+
+                <p>
+                    A refined destination for luxury fashion
+                    and contemporary living.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+
+                <a href="shop.html">Shop Collection</a>
+
+                <a href="about.html">Our Story</a>
+
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Collections</h3>
+
+                <a href="shop.html?category=Clothing">Clothing</a>
+
+                <a href="shop.html?category=Handbags">Handbags</a>
+
+                <a href="shop.html?category=Footwear">Footwear</a>
+
+                <a href="shop.html?category=Watches">Watches</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Customer Care</h3>
+
+                <a href="contact.html">Contact Us</a>
+
+                <a href="cart.html">Shopping Bag</a>
+
+                <a href="contact.html#faq">FAQs</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; <span id="currentYear">2026</span> VELORA.
+                All rights reserved.
+            </p>
+
+            <p>
+                A world of timeless elegance.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ACCESSIBLE JAVASCRIPT MESSAGE -->
+    <div
+        id="veloraMessage"
+        class="velora-message"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- FOOTER YEAR -->
+    <script>
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
