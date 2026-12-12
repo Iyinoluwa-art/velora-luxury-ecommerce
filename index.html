@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover luxury fashion, designer handbags, shoes, watches and accessories at VELORA. Experience timeless elegance and exceptional style.">
+    <meta name="theme-color" content="#171613">
+
+    <title>VELORA | Luxury, Redefined</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="announcement-bar">
+        Discover timeless elegance. Shop the VELORA collection.
+    </div>
+
+    <header class="site-header">
+        <a href="index.html" class="logo" aria-label="VELORA Home">
+            VELORA<span>.</span>
+        </a>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="index.html" class="active">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="shop.html" class="search-link" aria-label="Browse products">
+                <span>Explore</span>
+            </a>
+
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                Cart <span class="cart-count" id="cartCount">0</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2000&q=85"
+                    alt="Elegant contemporary luxury fashion editorial"
+                    fetchpriority="high">
+            </div>
+
+            <div class="hero-content">
+                <span class="eyebrow">THE ART OF ELEVATED LIVING</span>
+
+                <h1>Luxury,<br>Redefined.</h1>
+
+                <p>
+                    Discover exceptional fashion, timeless accessories,
+                    and sophisticated essentials curated for those who
+                    appreciate elegance in every detail.
+                </p>
+
+                <a href="shop.html" class="btn btn-primary">
+                    Explore the Collection <span>→</span>
+                </a>
+            </div>
+
+            <div class="hero-caption">
+                <span>TIMELESS STYLE</span>
+                <span>01 / VELORA EDIT</span>
+            </div>
+        </section>
+
+        <!-- BRAND INTRODUCTION -->
+        <section class="brand-intro section-padding">
+            <span class="eyebrow">A NEW EXPRESSION OF LUXURY</span>
+
+            <h2>
+                For the moments that matter.<br>
+                <em>For the style that lasts.</em>
+            </h2>
+
+            <p>
+                VELORA brings together refined design, contemporary
+                sophistication, and carefully curated essentials
+                to make every moment feel extraordinary.
+            </p>
+
+            <a href="about.html" class="text-link">
+                Discover Our Story <span>→</span>
+            </a>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="categories-section section-padding">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">CURATED FOR YOU</span>
+                    <h2>Explore Our World</h2>
+                </div>
+
+                <a href="shop.html" class="text-link">
+                    View All Collections →
+                </a>
+            </div>
+
+            <div class="category-grid">
+
+                <a href="shop.html?category=Clothing" class="category-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"
+                        alt="Contemporary fashion clothing"
+                        loading="lazy">
+                    <div class="category-overlay">
+                        <span>01</span>
+                        <h3>Clothing</h3>
+                        <span class="category-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="shop.html?category=Handbags" class="category-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80"
+                        alt="Elegant luxury handbag"
+                        loading="lazy">
+                    <div class="category-overlay">
+                        <span>02</span>
+                        <h3>Handbags</h3>
+                        <span class="category-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="shop.html?category=Shoes" class="category-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=80"
+                        alt="Elegant designer footwear"
+                        loading="lazy">
+                    <div class="category-overlay">
+                        <span>03</span>
+                        <h3>Footwear</h3>
+                        <span class="category-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="shop.html?category=Watches" class="category-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=80"
+                        alt="Sophisticated wristwatch"
+                        loading="lazy">
+                    <div class="category-overlay">
+                        <span>04</span>
+                        <h3>Watches</h3>
+                        <span class="category-arrow">↗</span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="featured-section section-padding">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">THE VELORA SELECTION</span>
+                    <h2>Exceptional Finds</h2>
+                    <p>Pieces that speak without saying a word.</p>
+                </div>
+
+                <a href="shop.html" class="text-link">
+                    Shop All Products →
+                </a>
+            </div>
+
+            <div class="product-grid" id="featuredProducts">
+
+                <article class="product-card">
+                    <a href="shop.html" class="product-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80"
+                            alt="Luxury leather handbag"
+                            loading="lazy">
+                    </a>
+                    <div class="product-info">
+                        <span class="product-category">Handbags</span>
+                        <h3>Signature Leather Tote</h3>
+                        <p class="product-price">₦185,000</p>
+                        <a href="shop.html" class="text-link">Discover Product →</a>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <a href="shop.html" class="product-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80"
+                            alt="Elegant fashion heels"
+                            loading="lazy">
+                    </a>
+                    <div class="product-info">
+                        <span class="product-category">Footwear</span>
+                        <h3>Élan Classic Heels</h3>
+                        <p class="product-price">₦125,000</p>
+                        <a href="shop.html" class="text-link">Discover Product →</a>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <a href="shop.html" class="product-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80"
+                            alt="Classic luxury wristwatch"
+                            loading="lazy">
+                    </a>
+                    <div class="product-info">
+                        <span class="product-category">Watches</span>
+                        <h3>Heritage Classic Watch</h3>
+                        <p class="product-price">₦240,000</p>
+                        <a href="shop.html" class="text-link">Discover Product →</a>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <a href="shop.html" class="product-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80"
+                            alt="Contemporary designer fashion"
+                            loading="lazy">
+                    </a>
+                    <div class="product-info">
+                        <span class="product-category">Clothing</span>
+                        <h3>Modern Elegance Ensemble</h3>
+                        <p class="product-price">₦165,000</p>
+                        <a href="shop.html" class="text-link">Discover Product →</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- PROMOTION -->
+        <section class="editorial-banner">
+            <img
+                src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85"
+                alt="Luxury fashion editorial"
+                loading="lazy">
+
+            <div class="editorial-content">
+                <span class="eyebrow">THE VELORA EXPERIENCE</span>
+                <h2>Make Every<br>Entrance Unforgettable.</h2>
+                <p>
+                    Exceptional pieces. Effortless sophistication.
+                    A world of style waiting to be discovered.
+                </p>
+                <a href="shop.html" class="btn btn-light">
+                    Find Your Signature Style →
+                </a>
+            </div>
+        </section>
+
+        <!-- BRAND VALUES -->
+        <section class="benefits-section section-padding">
+            <div class="section-heading centered">
+                <span class="eyebrow">THE VELORA PROMISE</span>
+                <h2>Luxury in Every Detail</h2>
+            </div>
+
+            <div class="benefits-grid">
+                <article class="benefit-card">
+                    <span class="benefit-number">01</span>
+                    <h3>Curated Elegance</h3>
+                    <p>Thoughtfully selected styles for every expression of individuality.</p>
+                </article>
+
+                <article class="benefit-card">
+                    <span class="benefit-number">02</span>
+                    <h3>Exceptional Experience</h3>
+                    <p>A refined shopping experience designed around your needs.</p>
+                </article>
+
+                <article class="benefit-card">
+                    <span class="benefit-number">03</span>
+                    <h3>Timeless Style</h3>
+                    <p>Discover sophisticated essentials that transcend passing trends.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="testimonial-section section-padding">
+            <span class="eyebrow">THE VELORA EXPERIENCE</span>
+            <h2>Elegance, Experienced.</h2>
+
+            <blockquote>
+                “Style is not simply what you wear.
+                It is how you express who you are.”
+            </blockquote>
+
+            <p class="testimonial-caption">
+                The VELORA philosophy
+            </p>
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section class="newsletter-section section-padding">
+            <div class="newsletter-content">
+                <span class="eyebrow">STAY IN THE WORLD OF VELORA</span>
+                <h2>Elegance in Your Inbox.</h2>
+                <p>
+                    Discover new arrivals, exclusive collections,
+                    and the latest expressions of luxury.
+                </p>
+
+                <form id="newsletterForm" class="newsletter-form">
+                    <label for="newsletterEmail" class="visually-hidden">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="newsletterEmail"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required>
+
+                    <button type="submit">Subscribe →</button>
+                </form>
+
+                <p id="newsletterMessage" class="form-message" aria-live="polite"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">VELORA<span>.</span></a>
+                <p>Luxury, redefined. Elegance in every detail.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="shop.html">Shop All</a>
+                <a href="shop.html?category=Clothing">Clothing</a>
+                <a href="shop.html?category=Handbags">Handbags</a>
+                <a href="shop.html?category=Shoes">Footwear</a>
+                <a href="shop.html?category=Watches">Watches</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>VELORA</h3>
+                <a href="about.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="cart.html">Shopping Cart</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Connect</h3>
+                <a href="contact.html">Customer Care</a>
+                <a href="contact.html">Instagram</a>
+                <a href="contact.html">Facebook</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 VELORA. All rights reserved.</p>
+            <p>Designed for timeless elegance.</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>
