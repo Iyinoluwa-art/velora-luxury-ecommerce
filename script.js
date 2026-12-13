@@ -1,4 +1,4 @@
-/* =========================================================
+9 )/* =========================================================
    VELORA — PREMIUM LUXURY E-COMMERCE
    Main storefront interactions and product catalogue
    Currency reference: ₦1,500 = US$1 (configured, not live)
@@ -59,3 +59,92 @@ const PRODUCTS = [
     {id:"sh008",name:"Velora Court Sneakers",category:"Shoes",price:205000,tag:"Premium",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",description:"A refined court-inspired sneaker with modern styling.",colours:["White","Navy"],sizes:["36","37","38","39","40","41","42"]},
     {id:"sh009",name:"Crystal Accent Heels",category:"Shoes",price:285000,tag:"Statement",image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85",description:"A striking occasion heel with sparkling accent details.",colours:["Silver","Black"],sizes:["36","37","38","39","40"]},
     {id:"sh010",name:"Weekend Luxe Slides",category:"Shoes",price:95000,tag:"Resort",image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85",description:"Relaxed slides with a clean luxury-inspired finish.",colours:["Cream","Black"],sizes:["36","37","38","39","40","41"]},
+
+    // Watches (10)
+    {id:"wa001",name:"Classic Heritage Watch",category:"Watches",price:325000,tag:"Signature",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",description:"A classic wristwatch with elegant detailing.",colours:["Gold","Silver"],sizes:["One Size"]},
+    {id:"wa002",name:"Midnight Chronograph",category:"Watches",price:450000,tag:"Premium",image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85",description:"A bold chronograph-inspired timepiece.",colours:["Black","Silver"],sizes:["One Size"]},
+    {id:"wa003",name:"Rose Gold Minimal Watch",category:"Watches",price:295000,tag:"New",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",description:"Minimalist styling with a warm rose-gold finish.",colours:["Rose Gold"],sizes:["One Size"]},
+    {id:"wa004",name:"Executive Leather Watch",category:"Watches",price:375000,tag:"Essential",image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85",description:"A refined watch with a classic leather strap.",colours:["Brown","Black"],sizes:["One Size"]},
+    {id:"wa005",name:"Silver Mesh Timepiece",category:"Watches",price:265000,tag:"Essential",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",description:"A versatile mesh-strap design for modern styling.",colours:["Silver"],sizes:["One Size"]},
+    {id:"wa006",name:"The Gold Signature",category:"Watches",price:420000,tag:"Statement",image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85",description:"A statement watch with gold-tone detailing.",colours:["Gold"],sizes:["One Size"]},
+    {id:"wa007",name:"Modern Square Watch",category:"Watches",price:285000,tag:"Contemporary",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",description:"A contemporary square watch with clean design.",colours:["Black","Silver"],sizes:["One Size"]},
+    {id:"wa008",name:"Luxe Everyday Watch",category:"Watches",price:235000,tag:"Essential",image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85",description:"A versatile everyday timepiece with subtle elegance.",colours:["Navy","Silver"],sizes:["One Size"]},
+    {id:"wa009",name:"Diamond Look Dress Watch",category:"Watches",price:395000,tag:"Evening",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",description:"An elegant dress-watch style with sparkling details.",colours:["Silver","Gold"],sizes:["One Size"]},
+    {id:"wa010",name:"Velora Sport Luxe Watch",category:"Watches",price:350000,tag:"Active",image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85",description:"Sport-inspired styling with a polished finish.",colours:["Black","Navy"],sizes:["One Size"]},
+
+    // Accessories (10)
+    {id:"ac001",name:"Silk Signature Scarf",category:"Accessories",price:65000,tag:"Essential",image:"https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=900&q=85",description:"A versatile silk-inspired scarf for effortless styling.",colours:["Rose","Cream"],sizes:["One Size"]},
+    {id:"ac002",name:"Sculpted Gold Earrings",category:"Accessories",price:85000,tag:"Statement",image:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85",description:"Elegant sculptural earrings with a gold-tone finish.",colours:["Gold"],sizes:["One Size"]},
+    {id:"ac003",name:"Classic Leather Belt",category:"Accessories",price:75000,tag:"Essential",image:"https://images.unsplash.com/photo-1624222247344-550fb8d7e7a3?auto=format&fit=crop&w=900&q=85",description:"A wardrobe staple with understated buckle detailing.",colours:["Black","Brown"],sizes:["S","M","L"]},
+    {id:"ac004",name:"Pearl Accent Necklace",category:"Accessories",price:95000,tag:"Premium",image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85",description:"A delicate necklace with pearl-inspired accents.",colours:["Gold","Silver"],sizes:["One Size"]},
+    {id:"ac005",name:"Modern Leather Wallet",category:"Accessories",price:110000,tag:"Essential",image:"https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85",description:"A sleek wallet designed for everyday essentials.",colours:["Black","Tan"],sizes:["One Size"]},
+    {id:"ac006",name:"Statement Sunglasses",category:"Accessories",price:125000,tag:"Seasonal",image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85",description:"Contemporary sunglasses with a bold, polished frame.",colours:["Black","Brown"],sizes:["One Size"]},
+    {id:"ac007",name:"Minimal Gold Bracelet",category:"Accessories",price:72000,tag:"Essential",image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85",description:"A minimal bracelet for understated finishing touches.",colours:["Gold"],sizes:["One Size"]},
+    {id:"ac008",name:"Evening Hair Accessory",category:"Accessories",price:45000,tag:"Evening",image:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85",description:"A refined accessory to complete special-occasion looks.",colours:["Gold","Silver"],sizes:["One Size"]},
+    {id:"ac009",name:"Premium Card Holder",category:"Accessories",price:58000,tag:"Essential",image:"https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85",description:"A compact card holder with a clean modern design.",colours:["Black","Cocoa"],sizes:["One Size"]},
+    {id:"ac010",name:"Velora Gift Box",category:"Accessories",price:35000,tag:"Gift",image:"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=85",description:"A gift-ready presentation box for a thoughtful surprise.",colours:["Ivory","Gold"],sizes:["One Size"]},
+
+    // Beauty (10)
+    {id:"be001",name:"Velora Signature Eau de Parfum",category:"Beauty",price:145000,tag:"Signature",image:"https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85",description:"A fragrance-inspired signature scent presentation.",colours:["Clear"],sizes:["50ml"]},
+    {id:"be002",name:"Rose Ritual Body Lotion",category:"Beauty",price:38000,tag:"Essential",image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",description:"A body-care staple for a soft, refreshing daily ritual.",colours:["Rose"],sizes:["200ml"]},
+    {id:"be003",name:"Luxe Hydration Cream",category:"Beauty",price:52000,tag:"Premium",image:"https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=85",description:"A skincare-inspired hydration cream for everyday care.",colours:["Cream"],sizes:["50ml"]},
+    {id:"be004",name:"Velora Lip Colour",category:"Beauty",price:25000,tag:"New",image:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=85",description:"A statement lip colour with a polished presentation.",colours:["Rose","Berry","Nude"],sizes:["One Size"]},
+    {id:"be005",name:"Gentle Cleansing Ritual",category:"Beauty",price:32000,tag:"Essential",image:"https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=85",description:"A gentle cleanser-inspired product for a daily skincare routine.",colours:["Clear"],sizes:["150ml"]},
+    {id:"be006",name:"Silk Touch Hand Cream",category:"Beauty",price:18000,tag:"Essential",image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",description:"A compact hand-care essential for everyday comfort.",colours:["Cream"],sizes:["75ml"]},
+    {id:"be007",name:"Glow Essence Serum",category:"Beauty",price:62000,tag:"Premium",image:"https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=85",description:"A skincare-inspired serum for a refreshed beauty ritual.",colours:["Clear"],sizes:["30ml"]},
+    {id:"be008",name:"Velora Beauty Gift Set",category:"Beauty",price:115000,tag:"Gift",image:"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=85",description:"A coordinated beauty-inspired gift set presentation.",colours:["Rose"],sizes:["Gift Set"]},
+    {id:"be009",name:"Velvet Finish Nail Colour",category:"Beauty",price:15000,tag:"Essential",image:"https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85",description:"A polished nail-colour essential for personal styling.",colours:["Rose","Red","Nude"],sizes:["One Size"]},
+    {id:"be010",name:"Everyday Beauty Pouch",category:"Beauty",price:42000,tag:"Essential",image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85",description:"A practical pouch to organise your daily beauty essentials.",colours:["Cream","Black"],sizes:["One Size"]}
+];
+
+function formatPrice(amount, currency = getCurrency()) {
+    if (currency === "USD") {
+        return new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD",
+            maximumFractionDigits: 2
+        }).format(amount / VELORA_CONFIG.exchangeRate);
+    }
+
+    return new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        maximumFractionDigits: 0
+    }).format(amount);
+}
+
+function getCurrency() {
+    return localStorage.getItem(VELORA_CONFIG.currencyKey) || VELORA_CONFIG.defaultCurrency;
+}
+
+function setCurrency(currency) {
+    if (!["NGN", "USD"].includes(currency)) return;
+    localStorage.setItem(VELORA_CONFIG.currencyKey, currency);
+    renderProducts();
+    updateCartCount();
+    updateCurrencyDisplays();
+}
+
+function getTheme() {
+    return localStorage.getItem(VELORA_CONFIG.themeKey) || VELORA_CONFIG.defaultTheme;
+}
+
+function setTheme(theme) {
+    if (!Object.hasOwn(THEMES, theme)) return;
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem(VELORA_CONFIG.themeKey, theme);
+    updateThemeControls();
+}
+
+function updateThemeControls() {
+    document.querySelectorAll("[data-theme-choice]").forEach(button => {
+        const selected = button.dataset.themeChoice === getTheme();
+        button.setAttribute("aria-pressed", String(selected));
+    });
+}
+
+function updateCurrencyDisplays() {
+    document.querySelectorAll("[data-currency-choice]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.currencyChoice === getCurrency()));
+    });
+}
