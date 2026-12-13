@@ -1497,3 +1497,311 @@ document.addEventListener("DOMContentLoaded", () => {
 
     console.log("VELORA website JavaScript initialized successfully.");
 });
+
+/* =========================================================
+   PRODUCT DETAILS, CHECKOUT, FORMS AND INITIALIZATION
+   ========================================================= */
+
+function renderProductDetails() {
+    const container = document.getElementById("productDetails");
+
+    if (!container) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const product = getProduct(params.get("id"));
+
+    if (!product) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <h2>Product unavailable</h2>
+                <p>We couldn't find the item you requested.</p>
+                <a class="btn btn-dark" href="shop.html">Return to Shop</a>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="product-detail-image">
+            <img src="${product.image}" alt="${product.name}">
+        </div>
+
+        <div class="product-detail-info">
+            <span class="eyebrow">${product.category}</span>
+            <h1>${product.name}</h1>
+            <p class="product-price">${formatPrice(product.price)}</p>
+            <p>${product.description}</p>
+
+            <label for="detailSize">Size</label>
+            <select id="detailSize">
+                ${product.sizes.map(size =>
+                    `<option value="${size}">${size}</option>`
+                ).join("")}
+            </select>
+
+            <label for="detailColour">Colour</label>
+            <select id="detailColour">
+                ${product.colours.map(colour =>
+                    `<option value="${colour}">${colour}</option>`
+                ).join("")}
+            </select>
+
+            <label for="detailQuantity">Quantity</label>
+            <input id="detailQuantity" type="number" min="1" max="99" value="1">
+
+            <button class="btn btn-dark" type="button" id="detailAddToCart">
+                Add to Bag
+            </button>
+
+            <p class="product-note">
+                Product information and availability should be confirmed before purchase.
+            </p>
+        </div>
+    `;
+
+    document.getElementById("detailAddToCart").addEventListener("click", () => {
+        const size = document.getElementById("detailSize").value;
+        const colour = document.getElementById("detailColour").value;
+        const quantity = Number(document.getElementById("detailQuantity").value);
+
+        addToCart(product.id, Math.max(1, quantity), size, colour);
+    });
+}
+
+function renderCheckout() {
+    const summary = document.getElementById("checkoutSummary");
+
+    if (!summary) return;
+
+    const cart = getCart();
+
+    if (!cart.length) {
+        summary.innerHTML = `
+            <p>Your shopping bag is empty.</p>
+            <a href="shop.html" class="btn btn-dark">Shop Collection</a>
+        `;
+        return;
+    }
+
+    summary.innerHTML = cart.map(item => {
+        const product = getProduct(item.id);
+
+        if (!product) return "";
+
+        return `
+            <div class="checkout-item">
+                <span>${product.name} × ${item.quantity}</span>
+                <span>${formatPrice(product.price * item.quantity)}</span>
+            </div>
+        `;
+    }).join("") + `
+        <div class="checkout-total">
+            <strong>Total</strong>
+            <strong>${formatPrice(getCartTotals().total)}</strong>
+        </div>
+        <p class="checkout-notice">
+            This is a demonstration checkout. No payment will be collected.
+        </p>
+    `;
+}
+
+function handleCheckout(event) {
+    event.preventDefault();
+
+    if (!getCart().length) {
+        showMessage("Your shopping bag is empty.", "error");
+        return;
+    }
+
+    const form = event.currentTarget;
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    const orderReference = "VEL-" + Date.now().toString().slice(-8);
+
+    showMessage(`Demo order ${orderReference} completed. No payment was processed.`);
+
+    localStorage.removeItem(VELORA_CONFIG.cartKey);
+
+    updateCartCount();
+    renderCartPage();
+    renderCheckout();
+
+    form.reset();
+}
+
+function setupForms() {
+    const newsletterForm = document.getElementById("newsletterForm");
+
+    if (newsletterForm) {
+        newsletterForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            if (!newsletterForm.checkValidity()) {
+                newsletterForm.reportValidity();
+                return;
+            }
+
+            const message = document.getElementById("newsletterMessage");
+
+            if (message) {
+                message.textContent =
+                    "Thank you for your interest in VELORA. Newsletter subscriptions are not connected to a mailing service yet.";
+            }
+
+            showMessage("Thank you for your interest in VELORA.");
+            newsletterForm.reset();
+        });
+    }
+
+    const contactForm = document.getElementById("contactForm");
+
+    if (contactForm) {
+        contactForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            if (!contactForm.checkValidity()) {
+                contactForm.reportValidity();
+                return;
+            }
+
+            showMessage("Thank you. This demo form is not connected to email delivery yet.");
+
+            contactForm.reset();
+        });
+    }
+
+    const checkoutForm = document.getElementById("checkoutForm");
+
+    if (checkoutForm) {
+        checkoutForm.addEventListener("submit", handleCheckout);
+    }
+}
+
+function setupMobileNavigation() {
+    const toggle = document.getElementById("menuToggle");
+    const nav = document.getElementById("mainNav");
+
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        nav.classList.toggle("open", !expanded);
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            toggle.setAttribute("aria-expanded", "false");
+            nav.classList.remove("open");
+        });
+    });
+}
+
+function setupProductControls() {
+    const search = document.getElementById("productSearch");
+    const category = document.getElementById("categoryFilter");
+    const sort = document.getElementById("sortProducts");
+
+    if (search) {
+        search.addEventListener("input", filterProducts);
+    }
+
+    if (category) {
+        category.addEventListener("change", filterProducts);
+    }
+
+    if (sort) {
+        sort.addEventListener("change", filterProducts);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedCategory = params.get("category");
+
+    if (category && requestedCategory) {
+        const option = [...category.options].find(item =>
+            item.value.toLowerCase() === requestedCategory.toLowerCase()
+        );
+
+        if (option) {
+            category.value = option.value;
+        }
+    }
+}
+
+function setupGlobalEvents() {
+    document.addEventListener("click", event => {
+        const addButton = event.target.closest("[data-add-cart]");
+
+        if (addButton) {
+            addToCart(addButton.dataset.addCart);
+            return;
+        }
+
+        const removeButton = event.target.closest("[data-remove-cart]");
+
+        if (removeButton) {
+            removeFromCart(
+                removeButton.dataset.removeCart,
+                removeButton.dataset.removeSize,
+                removeButton.dataset.removeColour
+            );
+        }
+    });
+
+    document.addEventListener("change", event => {
+        const quantityInput = event.target.closest("[data-cart-quantity]");
+
+        if (quantityInput) {
+            changeCartQuantity(
+                quantityInput.dataset.cartQuantity,
+                quantityInput.dataset.cartSize,
+                quantityInput.dataset.cartColour,
+                quantityInput.value
+            );
+        }
+    });
+
+    document.querySelectorAll("[data-theme-choice]").forEach(button => {
+        button.addEventListener("click", () => {
+            setTheme(button.dataset.themeChoice);
+        });
+    });
+
+    document.querySelectorAll("[data-currency-choice]").forEach(button => {
+        button.addEventListener("click", () => {
+            setCurrency(button.dataset.currencyChoice);
+        });
+    });
+}
+
+function initializeVelora() {
+    setTheme(getTheme());
+
+    updateThemeControls();
+    updateCurrencyDisplays();
+
+    renderProducts();
+    renderProductDetails();
+    renderCartPage();
+    renderCheckout();
+
+    updateCartCount();
+
+    setupForms();
+    setupMobileNavigation();
+    setupProductControls();
+    setupGlobalEvents();
+
+    const year = document.getElementById("currentYear");
+
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+}
+
+document.addEventListener("DOMContentLoaded", initializeVelora);
