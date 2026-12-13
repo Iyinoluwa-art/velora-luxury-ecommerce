@@ -148,3 +148,327 @@ function updateCurrencyDisplays() {
         button.setAttribute("aria-pressed", String(button.dataset.currencyChoice === getCurrency()));
     });
 }
+
+
+/* =========================================================
+   PRODUCT DISPLAY, SEARCH, FILTERS AND SHOPPING CART
+   ========================================================= */
+
+function getProduct(id) {
+    return PRODUCTS.find(product => product.id === id);
+}
+
+function createProductCard(product) {
+    return `
+        <article class="product-card">
+            <a class="product-image" href="product.html?id=${encodeURIComponent(product.id)}">
+                <img src="${product.image}"
+                     alt="${product.name}"
+                     loading="lazy"
+                     onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85'">
+                ${product.tag ? `<span class="product-tag">${product.tag}</span>` : ""}
+            </a>
+
+            <div class="product-info">
+                <span class="product-category">${product.category}</span>
+                <h3><a href="product.html?id=${encodeURIComponent(product.id)}">${product.name}</a></h3>
+                <p class="product-price">${formatPrice(product.price)}</p>
+
+                <button class="btn btn-outline add-to-cart"
+                        type="button"
+                        data-add-cart="${product.id}">
+                    Add to Bag
+                </button>
+            </div>
+        </article>
+    `;
+}
+
+function renderProducts(products = PRODUCTS) {
+    const featuredContainer = document.getElementById("featuredProducts");
+
+    if (featuredContainer) {
+        featuredContainer.innerHTML = products
+            .slice(0, 8)
+            .map(createProductCard)
+            .join("");
+    }
+
+    const shopContainer = document.getElementById("shopProducts");
+
+    if (shopContainer) {
+        shopContainer.innerHTML = products
+            .map(createProductCard)
+            .join("");
+    }
+
+    const resultCount = document.getElementById("productResultCount");
+
+    if (resultCount) {
+        resultCount.textContent = `${products.length} products`;
+    }
+}
+
+function filterProducts() {
+    const searchInput = document.getElementById("productSearch");
+    const categoryInput = document.getElementById("categoryFilter");
+    const sortInput = document.getElementById("sortProducts");
+
+    const searchTerm = searchInput
+        ? searchInput.value.trim().toLowerCase()
+        : "";
+
+    const category = categoryInput
+        ? categoryInput.value
+        : "all";
+
+    let filtered = PRODUCTS.filter(product => {
+        const matchesSearch =
+            product.name.toLowerCase().includes(searchTerm) ||
+            product.category.toLowerCase().includes(searchTerm) ||
+            product.description.toLowerCase().includes(searchTerm);
+
+        const matchesCategory =
+            category === "all" ||
+            product.category.toLowerCase() === category.toLowerCase();
+
+        return matchesSearch && matchesCategory;
+    });
+
+    if (sortInput) {
+        switch (sortInput.value) {
+            case "price-low":
+                filtered.sort((a, b) => a.price - b.price);
+                break;
+
+            case "price-high":
+                filtered.sort((a, b) => b.price - a.price);
+                break;
+
+            case "name":
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+                break;
+
+            case "newest":
+                filtered.sort((a, b) => b.id.localeCompare(a.id));
+                break;
+        }
+    }
+
+    renderProducts(filtered);
+}
+
+function getCart() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(VELORA_CONFIG.cartKey) || "[]"
+        );
+
+        return Array.isArray(saved) ? saved : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveCart(cart) {
+    localStorage.setItem(
+        VELORA_CONFIG.cartKey,
+        JSON.stringify(cart)
+    );
+
+    updateCartCount();
+    renderCartPage();
+}
+
+function addToCart(productId, quantity = 1, size = "One Size", colour = "Default") {
+    const product = getProduct(productId);
+
+    if (!product) {
+        showMessage("This product could not be found.", "error");
+        return;
+    }
+
+    const cart = getCart();
+
+    const existing = cart.find(item =>
+        item.id === productId &&
+        item.size === size &&
+        item.colour === colour
+    );
+
+    if (existing) {
+        existing.quantity += quantity;
+    } else {
+        cart.push({
+            id: productId,
+            size,
+            colour,
+            quantity
+        });
+    }
+
+    saveCart(cart);
+    showMessage(`${product.name} added to your bag.`);
+}
+
+function removeFromCart(productId, size, colour) {
+    const cart = getCart().filter(item =>
+        !(item.id === productId &&
+          item.size === size &&
+          item.colour === colour)
+    );
+
+    saveCart(cart);
+}
+
+function changeCartQuantity(productId, size, colour, quantity) {
+    const cart = getCart();
+
+    const item = cart.find(item =>
+        item.id === productId &&
+        item.size === size &&
+        item.colour === colour
+    );
+
+    if (!item) return;
+
+    item.quantity = Math.max(1, Math.min(99, Number(quantity) || 1));
+
+    saveCart(cart);
+}
+
+function getCartTotals() {
+    const cart = getCart();
+
+    let subtotal = 0;
+    let count = 0;
+
+    cart.forEach(item => {
+        const product = getProduct(item.id);
+
+        if (!product) return;
+
+        subtotal += product.price * item.quantity;
+        count += item.quantity;
+    });
+
+    return {
+        subtotal,
+        count,
+        total: subtotal
+    };
+}
+
+function updateCartCount() {
+    const totals = getCartTotals();
+
+    document.querySelectorAll("#cartCount, .cart-count").forEach(element => {
+        element.textContent = totals.count;
+    });
+}
+
+function renderCartPage() {
+    const cartContainer = document.getElementById("cartItems");
+
+    if (!cartContainer) return;
+
+    const cart = getCart();
+
+    if (!cart.length) {
+        cartContainer.innerHTML = `
+            <div class="empty-cart">
+                <h2>Your bag is waiting.</h2>
+                <p>Discover something special from the VELORA collection.</p>
+                <a class="btn btn-dark" href="shop.html">Explore the Collection</a>
+            </div>
+        `;
+
+        updateCartSummary();
+        return;
+    }
+
+    cartContainer.innerHTML = cart.map(item => {
+        const product = getProduct(item.id);
+
+        if (!product) return "";
+
+        return `
+            <article class="cart-item">
+                <img src="${product.image}" alt="${product.name}" loading="lazy">
+
+                <div class="cart-item-info">
+                    <h3>${product.name}</h3>
+                    <p>${item.size} · ${item.colour}</p>
+                    <p>${formatPrice(product.price)}</p>
+
+                    <label>
+                        Quantity
+                        <input type="number"
+                               min="1"
+                               max="99"
+                               value="${item.quantity}"
+                               data-cart-quantity="${item.id}"
+                               data-cart-size="${item.size}"
+                               data-cart-colour="${item.colour}">
+                    </label>
+
+                    <button type="button"
+                            class="text-link"
+                            data-remove-cart="${item.id}"
+                            data-remove-size="${item.size}"
+                            data-remove-colour="${item.colour}">
+                        Remove
+                    </button>
+                </div>
+
+                <p class="cart-line-total">
+                    ${formatPrice(product.price * item.quantity)}
+                </p>
+            </article>
+        `;
+    }).join("");
+
+    updateCartSummary();
+}
+
+function updateCartSummary() {
+    const totals = getCartTotals();
+
+    const subtotalElement = document.getElementById("cartSubtotal");
+    const totalElement = document.getElementById("cartTotal");
+
+    if (subtotalElement) {
+        subtotalElement.textContent = formatPrice(totals.subtotal);
+    }
+
+    if (totalElement) {
+        totalElement.textContent = formatPrice(totals.total);
+    }
+
+    const checkoutButton = document.getElementById("checkoutButton");
+
+    if (checkoutButton) {
+        checkoutButton.disabled = totals.count === 0;
+    }
+}
+
+function showMessage(message, type = "success") {
+    let notice = document.getElementById("veloraNotice");
+
+    if (!notice) {
+        notice = document.createElement("div");
+        notice.id = "veloraNotice";
+        notice.className = "velora-notice";
+        notice.setAttribute("role", "status");
+
+        document.body.appendChild(notice);
+    }
+
+    notice.textContent = message;
+    notice.dataset.type = type;
+    notice.classList.add("visible");
+
+    window.setTimeout(() => {
+        notice.classList.remove("visible");
+    }, 3500);
+}
