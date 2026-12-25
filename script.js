@@ -1,30 +1,20 @@
+
 /* =========================================================
    VELORA — PREMIUM LUXURY E-COMMERCE
-   Main storefront, catalogue, search, cart and checkout logic
-
-   CATALOGUE:
-   40 products across Clothing, Handbags, Shoes and Lifestyle.
+   Complete website functionality
+   Catalogue: 63 products | 6 categories
+   Themes: Ivory, Midnight, Emerald, Rose, Ocean
 
    IMPORTANT:
-   Lifestyle is a temporary category containing Watches and
-   Accessories. These are separated internally using the
-   subCategory property, so they can become independent
-   categories later without changing the cart engine.
-
-   PRODUCT IMAGES:
-   All catalogue images are stored locally in assets/images/.
-
-   CURRENCY:
-   Both NGN and USD are displayed.
-   Exchange rate is a configured reference, not a live rate.
-
-   CHECKOUT:
-   Demonstration only. No real payment is processed.
+   - Cart and preferences are saved in localStorage.
+   - Checkout is a demonstration only.
+   - No real payment or email submission is performed.
    ========================================================= */
 
-"use strict";
 
-/* ---------- 1. CONFIGURATION ---------- */
+/* =========================================================
+   1. WEBSITE CONFIGURATION
+   ========================================================= */
 
 const VELORA_CONFIG = {
     exchangeRate: 1500,
@@ -35,545 +25,711 @@ const VELORA_CONFIG = {
     defaultCurrency: "NGN"
 };
 
-const VALID_THEMES = ["ivory", "midnight", "emerald", "rose", "ocean"];
 
+/* =========================================================
+   2. PRODUCT CATALOGUE
+   63 PRODUCTS — 6 CATEGORIES
 
-/* ---------- 2. PRODUCT CATALOGUE ---------- */
-/*
-   To add a product:
-   1. Add a new object to the correct category array.
-   2. Give it a unique ID.
-   3. Add its image to the matching assets/images folder.
-   4. Use the exact image path in the image property.
-
-   Lifestyle products have a subCategory property.
-   This makes future category separation easier.
-*/
+   Image folders:
+   assets/images/clothing/
+   assets/images/handbags/
+   assets/images/shoes/
+   assets/images/watches/
+   assets/images/accessories/
+   assets/images/beauty/
+   ========================================================= */
 
 const PRODUCTS = [
 
-    /* ===== CLOTHING — 10 PRODUCTS ===== */
+    /* ---------- CLOTHING — 10 PRODUCTS ---------- */
 
     {
         id: "cl001",
         name: "The Sculpted Evening Dress",
         category: "Clothing",
-        subCategory: "Dresses",
         price: 185000,
         image: "assets/images/clothing/cl1.jpg",
-        description: "An elegant evening dress designed with a refined silhouette and a timeless finish.",
         tag: "Bestseller",
-        colors: ["Black", "Ivory"],
-        sizes: ["XS", "S", "M", "L", "XL"]
+        description: "An elegant evening dress designed for refined occasions.",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        colours: ["Black", "Ivory", "Champagne"]
     },
     {
         id: "cl002",
         name: "Silk Satin Occasion Gown",
         category: "Clothing",
-        subCategory: "Dresses",
-        price: 245000,
+        price: 225000,
         image: "assets/images/clothing/cl2.jpg",
-        description: "A graceful satin gown created for special occasions and sophisticated evenings.",
         tag: "Elegant",
-        colors: ["Champagne", "Black"],
-        sizes: ["XS", "S", "M", "L", "XL"]
+        description: "A graceful satin gown for special occasions.",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        colours: ["Champagne", "Black", "Rose"]
     },
     {
         id: "cl003",
         name: "Tailored Luxe Blazer",
         category: "Clothing",
-        subCategory: "Outerwear",
-        price: 165000,
+        price: 145000,
         image: "assets/images/clothing/cl3.jpg",
-        description: "A sharply tailored blazer that brings structure and polish to modern dressing.",
         tag: "Signature",
-        colors: ["Black", "Cream"],
-        sizes: ["XS", "S", "M", "L", "XL"]
+        description: "A refined tailored blazer with a timeless silhouette.",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        colours: ["Black", "Cream", "Navy"]
     },
     {
         id: "cl004",
         name: "Cashmere Blend Knit",
         category: "Clothing",
-        subCategory: "Knitwear",
-        price: 125000,
+        price: 98000,
         image: "assets/images/clothing/cl4.jpg",
-        description: "A soft knitwear essential with a luxurious feel and understated styling.",
         tag: "Premium",
-        colors: ["Beige", "Grey"],
-        sizes: ["S", "M", "L", "XL"]
+        description: "A soft knitwear essential for elevated everyday dressing.",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        colours: ["Cream", "Brown", "Grey"]
     },
     {
         id: "cl005",
         name: "Modern Wide-Leg Trousers",
         category: "Clothing",
-        subCategory: "Trousers",
-        price: 98000,
+        price: 89000,
         image: "assets/images/clothing/cl5.jpg",
-        description: "Contemporary wide-leg trousers designed for effortless, versatile styling.",
-        tag: "",
-        colors: ["Black", "Stone"],
-        sizes: ["XS", "S", "M", "L", "XL"]
+        tag: "Modern",
+        description: "Modern wide-leg trousers with a polished finish.",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        colours: ["Black", "Beige", "Brown"]
     },
     {
         id: "cl006",
         name: "Signature Linen Set",
         category: "Clothing",
-        subCategory: "Sets",
-        price: 155000,
+        price: 135000,
         image: "assets/images/clothing/cl6.jpg",
-        description: "A coordinated linen set offering relaxed sophistication for warm-weather dressing.",
         tag: "New",
-        colors: ["Natural", "White"],
-        sizes: ["XS", "S", "M", "L", "XL"]
+        description: "A coordinated linen set for effortless sophistication.",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        colours: ["White", "Sand", "Olive"]
     },
     {
         id: "cl007",
         name: "The Heritage Trench Coat",
         category: "Clothing",
-        subCategory: "Outerwear",
-        price: 285000,
+        price: 210000,
         image: "assets/images/clothing/cl7.jpg",
-        description: "A timeless trench coat with a refined finish and enduring appeal.",
-        tag: "Luxury",
-        colors: ["Camel", "Black"],
-        sizes: ["S", "M", "L", "XL"]
+        tag: "Classic",
+        description: "A timeless outerwear piece with a refined finish.",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        colours: ["Camel", "Black", "Stone"]
     },
     {
         id: "cl008",
         name: "Minimalist Column Skirt",
         category: "Clothing",
-        subCategory: "Skirts",
-        price: 92000,
+        price: 78000,
         image: "assets/images/clothing/cl8.jpg",
-        description: "A clean, elegant column skirt made for understated everyday luxury.",
-        tag: "",
-        colors: ["Black", "Ivory"],
-        sizes: ["XS", "S", "M", "L", "XL"]
+        tag: "Minimal",
+        description: "A clean, versatile skirt for contemporary styling.",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        colours: ["Black", "Ivory", "Brown"]
     },
     {
         id: "cl009",
         name: "Velora Statement Blouse",
         category: "Clothing",
-        subCategory: "Tops",
-        price: 89000,
+        price: 85000,
         image: "assets/images/clothing/cl9.jpg",
-        description: "A statement blouse that adds a distinctive touch to both formal and casual looks.",
         tag: "Featured",
-        colors: ["White", "Blush"],
-        sizes: ["XS", "S", "M", "L", "XL"]
+        description: "A statement blouse designed to elevate everyday looks.",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        colours: ["White", "Black", "Rose"]
     },
     {
         id: "cl010",
         name: "Luxury Knit Polo",
         category: "Clothing",
-        subCategory: "Knitwear",
-        price: 105000,
+        price: 92000,
         image: "assets/images/clothing/cl10.jpg",
-        description: "A refined knit polo designed to bring a polished finish to relaxed dressing.",
-        tag: "",
-        colors: ["Navy", "Cream"],
-        sizes: ["S", "M", "L", "XL"]
+        tag: "Essential",
+        description: "A premium knit polo with understated detailing.",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        colours: ["Navy", "Cream", "Black"]
     },
 
 
-    /* ===== HANDBAGS — 10 PRODUCTS ===== */
+    /* ---------- HANDBAGS — 10 PRODUCTS ---------- */
 
     {
         id: "hb001",
         name: "Aurelia Structured Tote",
         category: "Handbags",
-        subCategory: "Tote Bags",
-        price: 225000,
+        price: 195000,
         image: "assets/images/handbags/hb1.jpg",
-        description: "A structured tote with a sophisticated shape and practical everyday appeal.",
         tag: "Bestseller",
-        colors: ["Black", "Tan"],
-        sizes: ["One Size"]
+        description: "A structured tote designed for elegant everyday use.",
+        colours: ["Black", "Tan", "Cream"]
     },
     {
         id: "hb002",
         name: "Mini Evening Clutch",
         category: "Handbags",
-        subCategory: "Clutches",
-        price: 145000,
+        price: 115000,
         image: "assets/images/handbags/hb2.jpg",
-        description: "A compact evening clutch designed to complement refined occasionwear.",
-        tag: "Evening Edit",
-        colors: ["Black", "Gold"],
-        sizes: ["One Size"]
+        tag: "Evening",
+        description: "A compact clutch for refined evening styling.",
+        colours: ["Black", "Gold", "Silver"]
     },
     {
         id: "hb003",
         name: "The Crescent Shoulder Bag",
         category: "Handbags",
-        subCategory: "Shoulder Bags",
-        price: 195000,
+        price: 165000,
         image: "assets/images/handbags/hb3.jpg",
-        description: "A modern crescent-shaped shoulder bag with a distinctive, elegant profile.",
-        tag: "New",
-        colors: ["Chocolate", "Black"],
-        sizes: ["One Size"]
+        tag: "Trending",
+        description: "A contemporary shoulder bag with a distinctive silhouette.",
+        colours: ["Brown", "Black", "Cream"]
     },
     {
         id: "hb004",
         name: "Luxe Everyday Satchel",
         category: "Handbags",
-        subCategory: "Satchels",
-        price: 210000,
+        price: 175000,
         image: "assets/images/handbags/hb4.jpg",
-        description: "A versatile satchel designed to transition effortlessly from work to weekend.",
-        tag: "",
-        colors: ["Tan", "Black"],
-        sizes: ["One Size"]
+        tag: "Everyday",
+        description: "A versatile satchel for everyday sophistication.",
+        colours: ["Tan", "Black", "Burgundy"]
     },
     {
         id: "hb005",
         name: "Pearl Detail Top Handle",
         category: "Handbags",
-        subCategory: "Top Handle Bags",
-        price: 260000,
+        price: 185000,
         image: "assets/images/handbags/hb5.jpg",
-        description: "A distinctive top-handle bag finished with delicate pearl-inspired detailing.",
-        tag: "Signature",
-        colors: ["Ivory", "Black"],
-        sizes: ["One Size"]
+        tag: "Exclusive",
+        description: "A distinctive top-handle bag with delicate detailing.",
+        colours: ["Ivory", "Black", "Champagne"]
     },
     {
         id: "hb006",
         name: "Weekend Travel Holdall",
         category: "Handbags",
-        subCategory: "Travel Bags",
-        price: 315000,
+        price: 245000,
         image: "assets/images/handbags/hb6.jpg",
-        description: "A spacious travel companion created for stylish weekend getaways.",
-        tag: "Travel Edit",
-        colors: ["Brown", "Black"],
-        sizes: ["One Size"]
+        tag: "Travel",
+        description: "A spacious holdall for stylish weekend travel.",
+        colours: ["Brown", "Black", "Tan"]
     },
     {
         id: "hb007",
         name: "Soft Leather Hobo",
         category: "Handbags",
-        subCategory: "Hobo Bags",
-        price: 185000,
+        price: 155000,
         image: "assets/images/handbags/hb7.jpg",
-        description: "A relaxed hobo silhouette with a soft, elegant appearance.",
-        tag: "",
-        colors: ["Chocolate", "Cream"],
-        sizes: ["One Size"]
+        tag: "Premium",
+        description: "A relaxed hobo bag with a refined appearance.",
+        colours: ["Black", "Chocolate", "Cream"]
     },
     {
         id: "hb008",
         name: "Velora Box Bag",
         category: "Handbags",
-        subCategory: "Structured Bags",
-        price: 235000,
+        price: 205000,
         image: "assets/images/handbags/hb8.jpg",
-        description: "A structured box bag with clean lines and a recognisable VELORA finish.",
         tag: "Signature",
-        colors: ["Black", "Burgundy"],
-        sizes: ["One Size"]
+        description: "A structured box bag from the Velora collection.",
+        colours: ["Black", "Gold", "Ivory"]
     },
     {
         id: "hb009",
         name: "Chain Accent Crossbody",
         category: "Handbags",
-        subCategory: "Crossbody Bags",
-        price: 175000,
+        price: 135000,
         image: "assets/images/handbags/hb9.jpg",
-        description: "A versatile crossbody bag featuring a refined chain accent.",
-        tag: "",
-        colors: ["Black", "Gold"],
-        sizes: ["One Size"]
+        tag: "Modern",
+        description: "A compact crossbody with polished chain detailing.",
+        colours: ["Black", "Gold", "Brown"]
     },
     {
         id: "hb010",
         name: "The Grand Shopper",
         category: "Handbags",
-        subCategory: "Shopper Bags",
-        price: 245000,
+        price: 215000,
         image: "assets/images/handbags/hb10.jpg",
-        description: "A generously sized shopper that combines practicality with luxury styling.",
-        tag: "Everyday Essential",
-        colors: ["Tan", "Black"],
-        sizes: ["One Size"]
+        tag: "Essential",
+        description: "A generous shopper bag for daily essentials.",
+        colours: ["Black", "Tan", "Cream"]
     },
 
 
-    /* ===== SHOES — 13 PRODUCTS ===== */
+    /* ---------- SHOES — 13 PRODUCTS ---------- */
 
     {
         id: "sh001",
         name: "Sculpted Leather Pumps",
         category: "Shoes",
-        subCategory: "Pumps",
-        price: 165000,
+        price: 125000,
         image: "assets/images/shoes/sh1.jpg",
-        description: "Sculpted leather pumps designed to bring timeless elegance to formal looks.",
         tag: "Bestseller",
-        colors: ["Black", "Nude"],
-        sizes: ["36", "37", "38", "39", "40", "41"]
+        description: "Elegant pumps with a sculpted, timeless profile.",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colours: ["Black", "Nude", "Red"]
     },
     {
         id: "sh002",
         name: "City Luxe Sneakers",
         category: "Shoes",
-        subCategory: "Sneakers",
         price: 145000,
         image: "assets/images/shoes/sh2.jpg",
-        description: "Contemporary sneakers created for comfort and elevated everyday styling.",
-        tag: "Everyday Luxe",
-        colors: ["White", "Black"],
-        sizes: ["36", "37", "38", "39", "40", "41", "42"]
+        tag: "Trending",
+        description: "Contemporary sneakers for polished everyday wear.",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colours: ["White", "Black", "Cream"]
     },
     {
         id: "sh003",
         name: "Evening Strappy Heels",
         category: "Shoes",
-        subCategory: "Heels",
-        price: 155000,
+        price: 118000,
         image: "assets/images/shoes/sh3.jpg",
-        description: "Elegant strappy heels made for special occasions and evening dressing.",
-        tag: "Evening Edit",
-        colors: ["Black", "Gold"],
-        sizes: ["36", "37", "38", "39", "40", "41"]
+        tag: "Evening",
+        description: "Refined strappy heels for special occasions.",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colours: ["Black", "Gold", "Silver"]
     },
     {
         id: "sh004",
         name: "Classic Leather Ballet Flats",
         category: "Shoes",
-        subCategory: "Flats",
-        price: 115000,
+        price: 95000,
         image: "assets/images/shoes/sh4.jpg",
-        description: "Classic leather ballet flats offering a graceful and versatile finish.",
-        tag: "",
-        colors: ["Black", "Tan"],
-        sizes: ["36", "37", "38", "39", "40", "41"]
+        tag: "Classic",
+        description: "Classic leather flats for timeless everyday style.",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colours: ["Black", "Tan", "Cream"]
     },
     {
         id: "sh005",
         name: "Satin Occasion Sandals",
         category: "Shoes",
-        subCategory: "Sandals",
-        price: 135000,
+        price: 108000,
         image: "assets/images/shoes/sh5.jpg",
-        description: "Satin occasion sandals designed to complement elegant eventwear.",
-        tag: "Occasion Wear",
-        colors: ["Champagne", "Black"],
-        sizes: ["36", "37", "38", "39", "40", "41"]
+        tag: "Elegant",
+        description: "Satin sandals designed for elegant occasions.",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colours: ["Champagne", "Black", "Rose"]
     },
     {
         id: "sh006",
         name: "Modern Ankle Boots",
         category: "Shoes",
-        subCategory: "Boots",
-        price: 195000,
+        price: 165000,
         image: "assets/images/shoes/sh6.jpg",
-        description: "Modern ankle boots with a versatile silhouette and polished finish.",
-        tag: "",
-        colors: ["Black", "Brown"],
-        sizes: ["36", "37", "38", "39", "40", "41"]
+        tag: "Premium",
+        description: "Modern ankle boots with a versatile silhouette.",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colours: ["Black", "Brown", "Tan"]
     },
     {
         id: "sh007",
         name: "Minimalist Ballet Flats",
         category: "Shoes",
-        subCategory: "Flats",
-        price: 105000,
+        price: 88000,
         image: "assets/images/shoes/sh7.jpg",
-        description: "Minimal ballet flats designed for simple, effortless everyday styling.",
-        tag: "",
-        colors: ["Cream", "Black"],
-        sizes: ["36", "37", "38", "39", "40", "41"]
+        tag: "Minimal",
+        description: "Minimal ballet flats for understated everyday style.",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colours: ["Black", "Cream", "Nude"]
     },
     {
         id: "sh008",
         name: "Velora Court Sneakers",
         category: "Shoes",
-        subCategory: "Sneakers",
-        price: 155000,
+        price: 138000,
         image: "assets/images/shoes/sh8.jpg",
-        description: "Court-inspired sneakers with a clean profile and contemporary appeal.",
         tag: "Signature",
-        colors: ["White", "Navy"],
-        sizes: ["36", "37", "38", "39", "40", "41", "42"]
+        description: "A signature sneaker with a clean court-inspired design.",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colours: ["White", "Black", "Grey"]
     },
     {
         id: "sh009",
         name: "Crystal Accent Heels",
         category: "Shoes",
-        subCategory: "Heels",
-        price: 185000,
+        price: 155000,
         image: "assets/images/shoes/sh9.jpg",
-        description: "Statement heels finished with crystal-inspired accents for special occasions.",
-        tag: "Statement",
-        colors: ["Silver", "Black"],
-        sizes: ["36", "37", "38", "39", "40", "41"]
+        tag: "Exclusive",
+        description: "Statement heels with refined decorative accents.",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colours: ["Silver", "Black", "Champagne"]
     },
     {
         id: "sh010",
         name: "Weekend Luxe Slides",
         category: "Shoes",
-        subCategory: "Slides",
-        price: 85000,
+        price: 78000,
         image: "assets/images/shoes/sh10.jpg",
-        description: "Relaxed slides designed for comfortable and refined off-duty styling.",
-        tag: "",
-        colors: ["Tan", "Black"],
-        sizes: ["36", "37", "38", "39", "40", "41"]
+        tag: "Casual",
+        description: "Comfortable slides with a polished finish.",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colours: ["Black", "Cream", "Tan"]
     },
     {
         id: "sh011",
         name: "Premium Retro Sneakers",
         category: "Shoes",
-        subCategory: "Sneakers",
-        price: 175000,
+        price: 148000,
         image: "assets/images/shoes/sh11.jpg",
-        description: "Retro-inspired sneakers with a premium finish and versatile styling.",
-        tag: "New",
-        colors: ["Cream", "Brown"],
-        sizes: ["36", "37", "38", "39", "40", "41", "42"]
+        tag: "Trending",
+        description: "Retro-inspired sneakers with a contemporary finish.",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colours: ["White", "Brown", "Grey"]
     },
     {
         id: "sh012",
         name: "Velora Street Sneakers",
         category: "Shoes",
-        subCategory: "Sneakers",
-        price: 165000,
+        price: 132000,
         image: "assets/images/shoes/sh12.jpg",
-        description: "Street-inspired sneakers designed for confident everyday wear.",
-        tag: "Street Edit",
-        colors: ["White", "Black"],
-        sizes: ["36", "37", "38", "39", "40", "41", "42"]
+        tag: "Streetwear",
+        description: "Street-inspired sneakers for modern everyday outfits.",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colours: ["Black", "White", "Beige"]
     },
     {
         id: "sh013",
         name: "Signature Running Sneakers",
         category: "Shoes",
-        subCategory: "Sneakers",
-        price: 185000,
+        price: 158000,
         image: "assets/images/shoes/sh13.jpg",
-        description: "A sporty signature sneaker combining a dynamic look with everyday versatility.",
-        tag: "Signature",
-        colors: ["Grey", "White"],
-        sizes: ["36", "37", "38", "39", "40", "41", "42"]
+        tag: "Active",
+        description: "A versatile sneaker designed for active everyday use.",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colours: ["White", "Black", "Grey"]
     },
 
 
-    /* ===== LIFESTYLE — 7 PRODUCTS ===== */
-    /*
-       TEMPORARY LIFESTYLE MODULE — START
-
-       This group currently contains:
-       - 3 Watches
-       - 4 Accessories
-
-       When the categories are separated in a future update,
-       change the category values and update the category
-       navigation. The cart and product engine can remain.
-    */
+    /* ---------- WATCHES — 10 PRODUCTS ---------- */
 
     {
         id: "wa001",
         name: "Classic Heritage Watch",
-        category: "Lifestyle",
-        subCategory: "Watches",
+        category: "Watches",
         price: 285000,
-        image: "assets/images/lifestyle/wa1.jpg",
-        description: "A classic timepiece inspired by timeless design and refined craftsmanship.",
-        tag: "Heritage",
-        colors: ["Gold", "Silver"],
-        sizes: ["One Size"]
+        image: "assets/images/watches/wa1.jpg",
+        tag: "Classic",
+        description: "A timeless wristwatch with an elegant heritage-inspired design.",
+        colours: ["Gold", "Silver", "Rose Gold"]
     },
     {
         id: "wa002",
         name: "Midnight Chronograph",
-        category: "Lifestyle",
-        subCategory: "Watches",
-        price: 365000,
-        image: "assets/images/lifestyle/wa2.jpg",
-        description: "A distinctive chronograph-style watch with a bold and polished appearance.",
-        tag: "Premium",
-        colors: ["Black", "Silver"],
-        sizes: ["One Size"]
+        category: "Watches",
+        price: 345000,
+        image: "assets/images/watches/wa2.jpg",
+        tag: "Signature",
+        description: "A contemporary chronograph with a refined dark dial.",
+        colours: ["Black", "Silver"]
     },
     {
         id: "wa003",
         name: "Rose Gold Minimal Watch",
-        category: "Lifestyle",
-        subCategory: "Watches",
-        price: 315000,
-        image: "assets/images/lifestyle/wa3.jpg",
-        description: "A minimalist timepiece with a refined rose-gold finish.",
-        tag: "Elegant",
-        colors: ["Rose Gold"],
-        sizes: ["One Size"]
+        category: "Watches",
+        price: 265000,
+        image: "assets/images/watches/wa3.jpg",
+        tag: "Minimal",
+        description: "A minimalist timepiece with a rose-gold finish.",
+        colours: ["Rose Gold", "Gold"]
     },
+    {
+        id: "wa004",
+        name: "Celestial Moonphase Watch",
+        category: "Watches",
+        price: 395000,
+        image: "assets/images/watches/wa4.jpg",
+        tag: "Exclusive",
+        description: "An elegant timepiece inspired by celestial design.",
+        colours: ["Silver", "Gold"]
+    },
+    {
+        id: "wa005",
+        name: "Imperial Gold Bracelet Watch",
+        category: "Watches",
+        price: 425000,
+        image: "assets/images/watches/wa5.jpg",
+        tag: "Luxury",
+        description: "A statement bracelet watch with a polished gold appearance.",
+        colours: ["Gold", "Rose Gold"]
+    },
+    {
+        id: "wa006",
+        name: "Élite Silver Dress Watch",
+        category: "Watches",
+        price: 315000,
+        image: "assets/images/watches/wa6.jpg",
+        tag: "Elegant",
+        description: "A refined silver dress watch for formal styling.",
+        colours: ["Silver", "Gold"]
+    },
+    {
+        id: "wa007",
+        name: "Horizon Automatic Watch",
+        category: "Watches",
+        price: 385000,
+        image: "assets/images/watches/wa7.jpg",
+        tag: "Premium",
+        description: "A sophisticated automatic-inspired timepiece.",
+        colours: ["Silver", "Black"]
+    },
+    {
+        id: "wa008",
+        name: "The Prestige Diamond Watch",
+        category: "Watches",
+        price: 495000,
+        image: "assets/images/watches/wa8.jpg",
+        tag: "Prestige",
+        description: "A statement watch with refined decorative detailing.",
+        colours: ["Gold", "Silver"]
+    },
+    {
+        id: "wa009",
+        name: "Obsidian Black Dial Watch",
+        category: "Watches",
+        price: 325000,
+        image: "assets/images/watches/wa9.jpg",
+        tag: "Modern",
+        description: "A contemporary watch with a striking dark dial.",
+        colours: ["Black", "Silver"]
+    },
+    {
+        id: "wa010",
+        name: "Timeless Leather Strap Watch",
+        category: "Watches",
+        price: 255000,
+        image: "assets/images/watches/wa10.jpg",
+        tag: "Timeless",
+        description: "A classic timepiece finished with a leather-style strap.",
+        colours: ["Brown", "Black"]
+    },
+
+
+    /* ---------- ACCESSORIES — 10 PRODUCTS ---------- */
+
     {
         id: "ac001",
         name: "Sculpted Gold Earrings",
-        category: "Lifestyle",
-        subCategory: "Accessories",
-        price: 68000,
-        image: "assets/images/lifestyle/ac1.jpg",
-        description: "Sculptural earrings designed to add a distinctive finishing touch.",
-        tag: "Accessories",
-        colors: ["Gold"],
-        sizes: ["One Size"]
+        category: "Accessories",
+        price: 48000,
+        image: "assets/images/accessories/ac1.jpg",
+        tag: "Statement",
+        description: "Sculptural earrings designed to complete an elegant look.",
+        colours: ["Gold", "Silver"]
     },
     {
         id: "ac002",
         name: "Pearl Accent Necklace",
-        category: "Lifestyle",
-        subCategory: "Accessories",
-        price: 78000,
-        image: "assets/images/lifestyle/ac2.jpg",
-        description: "A refined necklace featuring elegant pearl-inspired detailing.",
-        tag: "",
-        colors: ["Gold", "Silver"],
-        sizes: ["One Size"]
+        category: "Accessories",
+        price: 65000,
+        image: "assets/images/accessories/ac2.jpg",
+        tag: "Elegant",
+        description: "A refined necklace with delicate pearl-inspired detailing.",
+        colours: ["Gold", "Silver"]
     },
     {
         id: "ac003",
         name: "Statement Sunglasses",
-        category: "Lifestyle",
-        subCategory: "Accessories",
-        price: 95000,
-        image: "assets/images/lifestyle/ac3.jpg",
-        description: "Statement sunglasses designed to complete a confident, modern look.",
-        tag: "Statement",
-        colors: ["Black", "Brown"],
-        sizes: ["One Size"]
+        category: "Accessories",
+        price: 58000,
+        image: "assets/images/accessories/ac3.jpg",
+        tag: "Trending",
+        description: "Statement sunglasses with a contemporary silhouette.",
+        colours: ["Black", "Brown"]
     },
     {
         id: "ac004",
         name: "Velora Fashion Glasses",
-        category: "Lifestyle",
-        subCategory: "Accessories",
-        price: 85000,
-        image: "assets/images/lifestyle/ac4.jpg",
-        description: "Fashion glasses with a clean silhouette and contemporary character.",
-        tag: "",
-        colors: ["Black", "Tortoise"],
-        sizes: ["One Size"]
+        category: "Accessories",
+        price: 52000,
+        image: "assets/images/accessories/ac4.jpg",
+        tag: "Signature",
+        description: "Fashion frames designed for a polished everyday look.",
+        colours: ["Black", "Gold", "Tortoiseshell"]
+    },
+    {
+        id: "ac005",
+        name: "Signature Leather Belt",
+        category: "Accessories",
+        price: 72000,
+        image: "assets/images/accessories/ac5.jpg",
+        tag: "Essential",
+        description: "A versatile belt with a refined finish.",
+        colours: ["Black", "Brown", "Tan"]
+    },
+    {
+        id: "ac006",
+        name: "Crystal Embellished Bracelet",
+        category: "Accessories",
+        price: 68000,
+        image: "assets/images/accessories/ac6.jpg",
+        tag: "Exclusive",
+        description: "A polished bracelet with delicate decorative accents.",
+        colours: ["Silver", "Gold"]
+    },
+    {
+        id: "ac007",
+        name: "Luxe Silk Scarf",
+        category: "Accessories",
+        price: 55000,
+        image: "assets/images/accessories/ac7.jpg",
+        tag: "Premium",
+        description: "A versatile scarf for elegant styling.",
+        colours: ["Rose", "Blue", "Cream"]
+    },
+    {
+        id: "ac008",
+        name: "Minimalist Gold Pendant",
+        category: "Accessories",
+        price: 62000,
+        image: "assets/images/accessories/ac8.jpg",
+        tag: "Minimal",
+        description: "A minimalist pendant for understated elegance.",
+        colours: ["Gold", "Silver"]
+    },
+    {
+        id: "ac009",
+        name: "Heritage Leather Wallet",
+        category: "Accessories",
+        price: 78000,
+        image: "assets/images/accessories/ac9.jpg",
+        tag: "Classic",
+        description: "A practical wallet with a timeless appearance.",
+        colours: ["Black", "Brown", "Tan"]
+    },
+    {
+        id: "ac010",
+        name: "Sculpted Metal Cuff",
+        category: "Accessories",
+        price: 59000,
+        image: "assets/images/accessories/ac10.jpg",
+        tag: "Statement",
+        description: "A sculptural cuff bracelet with a modern finish.",
+        colours: ["Gold", "Silver"]
+    },
+
+
+    /* ---------- BEAUTY — 10 PRODUCTS ---------- */
+
+    {
+        id: "be001",
+        name: "Velora Radiance Eau de Parfum",
+        category: "Beauty",
+        price: 95000,
+        image: "assets/images/beauty/be1.jpg",
+        tag: "Signature",
+        description: "A signature fragrance from the Velora beauty collection."
+    },
+    {
+        id: "be002",
+        name: "Lumière Luxury Body Lotion",
+        category: "Beauty",
+        price: 38000,
+        image: "assets/images/beauty/be2.jpg",
+        tag: "Luxury",
+        description: "A luxurious body-care essential for everyday routines."
+    },
+    {
+        id: "be003",
+        name: "Velvet Rose Lip Colour",
+        category: "Beauty",
+        price: 22000,
+        image: "assets/images/beauty/be3.jpg",
+        tag: "Beauty",
+        description: "A refined lip colour from the Velora beauty edit."
+    },
+    {
+        id: "be004",
+        name: "Golden Hour Highlighter",
+        category: "Beauty",
+        price: 28000,
+        image: "assets/images/beauty/be4.jpg",
+        tag: "Glow",
+        description: "A luminous highlighter for a radiant makeup finish."
+    },
+    {
+        id: "be005",
+        name: "Silk Touch Face Powder",
+        category: "Beauty",
+        price: 26000,
+        image: "assets/images/beauty/be5.jpg",
+        tag: "Essential",
+        description: "A refined face powder for a polished makeup look."
+    },
+    {
+        id: "be006",
+        name: "Pure Glow Facial Serum",
+        category: "Beauty",
+        price: 42000,
+        image: "assets/images/beauty/be6.jpg",
+        tag: "Skincare",
+        description: "A facial serum for a simple, considered skincare routine."
+    },
+    {
+        id: "be007",
+        name: "Signature Beauty Brush Set",
+        category: "Beauty",
+        price: 35000,
+        image: "assets/images/beauty/be7.jpg",
+        tag: "Collection",
+        description: "A coordinated brush set for makeup application."
+    },
+    {
+        id: "be008",
+        name: "Cashmere Soft Body Mist",
+        category: "Beauty",
+        price: 32000,
+        image: "assets/images/beauty/be8.jpg",
+        tag: "Fresh",
+        description: "A light body mist from the Velora beauty collection."
+    },
+    {
+        id: "be009",
+        name: "Éclat Hydrating Face Cream",
+        category: "Beauty",
+        price: 39000,
+        image: "assets/images/beauty/be9.jpg",
+        tag: "Skincare",
+        description: "A hydrating face cream for everyday skincare."
+    },
+    {
+        id: "be010",
+        name: "Velora Essentials Gift Set",
+        category: "Beauty",
+        price: 115000,
+        image: "assets/images/beauty/be10.jpg",
+        tag: "Gift Set",
+        description: "A curated gift set from the Velora beauty collection."
     }
 
-    /* TEMPORARY LIFESTYLE MODULE — END */
 ];
 
 
-/* ---------- 3. SHARED STATE ---------- */
+/* =========================================================
+   3. GLOBAL STATE
+   ========================================================= */
 
+const VELORA_THEMES = [
+    "ivory",
+    "midnight",
+    "emerald",
+    "rose",
+    "ocean"
+];
+
+let currentTheme = VELORA_CONFIG.defaultTheme;
+let currentCurrency = VELORA_CONFIG.defaultCurrency;
 let cart = loadCart();
-let activeCurrency = loadCurrency();
-let activeTheme = loadTheme();
 
 
-/* ---------- 4. GENERAL HELPERS ---------- */
-
-function getProductById(id) {
-    return PRODUCTS.find(product => product.id === String(id));
-}
+/* =========================================================
+   4. GENERAL HELPERS
+   ========================================================= */
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => {
@@ -582,55 +738,53 @@ function escapeHTML(value) {
             "<": "&lt;",
             ">": "&gt;",
             '"': "&quot;",
-            "'": "&#39;"
+            "'": "&#039;"
         };
 
         return entities[character];
     });
 }
 
-function formatPrice(amount, currency = "NGN") {
-    const value = currency === "USD"
-        ? amount / VELORA_CONFIG.exchangeRate
-        : amount;
 
-    return new Intl.NumberFormat(
-        currency === "USD" ? "en-US" : "en-NG",
-        {
+function formatPrice(amount, currency = currentCurrency) {
+    const safeAmount = Number(amount) || 0;
+
+    if (currency === "USD") {
+        return new Intl.NumberFormat("en-US", {
             style: "currency",
-            currency,
-            maximumFractionDigits: currency === "USD" ? 2 : 0
-        }
-    ).format(value);
+            currency: "USD",
+            maximumFractionDigits: 2
+        }).format(safeAmount / VELORA_CONFIG.exchangeRate);
+    }
+
+    return new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        maximumFractionDigits: 0
+    }).format(safeAmount);
 }
 
-/*
-   Both currencies are displayed so local and international
-   visitors can understand the product price.
 
-   The configured exchange rate is a reference rate only.
-*/
-
-function displayPrice(amount) {
+function formatDualPrice(amount) {
     const naira = formatPrice(amount, "NGN");
     const dollars = formatPrice(amount, "USD");
 
-    if (activeCurrency === "USD") {
-        return `
-            <span class="price-primary">${dollars}</span>
-            <span class="price-secondary">${naira}</span>
-        `;
-    }
-
     return `
-        <span class="price-primary">${naira}</span>
+        <span class="price-main">${naira}</span>
         <span class="price-secondary">${dollars}</span>
     `;
 }
 
-function getPageName() {
-    return window.location.pathname.split("/").pop().toLowerCase();
+
+function getProductById(id) {
+    return PRODUCTS.find(product => product.id === id);
 }
+
+
+function getQueryParameter(name) {
+    return new URLSearchParams(window.location.search).get(name);
+}
+
 
 function showMessage(element, message, type = "info") {
     if (!element) return;
@@ -640,178 +794,204 @@ function showMessage(element, message, type = "info") {
 }
 
 
-/* ---------- 5. THEME MANAGEMENT ---------- */
+/* =========================================================
+   5. THEME SYSTEM
+   ========================================================= */
 
 function loadTheme() {
-    try {
-        const savedTheme = localStorage.getItem(VELORA_CONFIG.themeKey);
-        return VALID_THEMES.includes(savedTheme)
-            ? savedTheme
-            : VELORA_CONFIG.defaultTheme;
-    } catch (error) {
-        return VELORA_CONFIG.defaultTheme;
-    }
+    const savedTheme = localStorage.getItem(VELORA_CONFIG.themeKey);
+
+    currentTheme = VELORA_THEMES.includes(savedTheme)
+        ? savedTheme
+        : VELORA_CONFIG.defaultTheme;
+
+    applyTheme(currentTheme);
 }
 
-function setTheme(theme) {
-    if (!VALID_THEMES.includes(theme)) return;
 
-    activeTheme = theme;
+function applyTheme(theme) {
+    if (!VELORA_THEMES.includes(theme)) return;
 
-    document.documentElement.dataset.theme = theme;
+    currentTheme = theme;
 
-    try {
-        localStorage.setItem(VELORA_CONFIG.themeKey, theme);
-    } catch (error) {
-        console.warn("Theme preference could not be saved.");
-    }
+    document.documentElement.setAttribute("data-theme", theme);
+
+    localStorage.setItem(VELORA_CONFIG.themeKey, theme);
 
     document.querySelectorAll("[data-theme-choice]").forEach(button => {
         const selected = button.dataset.themeChoice === theme;
+
         button.classList.toggle("active", selected);
         button.setAttribute("aria-pressed", String(selected));
     });
 }
 
-function setupThemes() {
-    setTheme(activeTheme);
 
+function setupThemeControls() {
     document.querySelectorAll("[data-theme-choice]").forEach(button => {
         button.addEventListener("click", () => {
-            setTheme(button.dataset.themeChoice);
+            applyTheme(button.dataset.themeChoice);
         });
     });
 }
 
 
-/* ---------- 6. CURRENCY PREFERENCE ---------- */
+/* =========================================================
+   6. CURRENCY SYSTEM
+   ========================================================= */
 
 function loadCurrency() {
-    try {
-        const savedCurrency = localStorage.getItem(VELORA_CONFIG.currencyKey);
+    const savedCurrency = localStorage.getItem(VELORA_CONFIG.currencyKey);
 
-        return savedCurrency === "USD" || savedCurrency === "NGN"
-            ? savedCurrency
-            : VELORA_CONFIG.defaultCurrency;
-    } catch (error) {
-        return VELORA_CONFIG.defaultCurrency;
-    }
+    currentCurrency = ["NGN", "USD"].includes(savedCurrency)
+        ? savedCurrency
+        : VELORA_CONFIG.defaultCurrency;
+
+    updateCurrencyControls();
 }
 
+
 function setCurrency(currency) {
-    if (currency !== "NGN" && currency !== "USD") return;
+    if (!["NGN", "USD"].includes(currency)) return;
 
-    activeCurrency = currency;
+    currentCurrency = currency;
 
-    try {
-        localStorage.setItem(VELORA_CONFIG.currencyKey, currency);
-    } catch (error) {
-        console.warn("Currency preference could not be saved.");
-    }
+    localStorage.setItem(VELORA_CONFIG.currencyKey, currency);
 
+    updateCurrencyControls();
+    refreshRenderedPrices();
+}
+
+
+function updateCurrencyControls() {
     document.querySelectorAll("[data-currency-choice]").forEach(button => {
-        const selected = button.dataset.currencyChoice === currency;
+        const selected = button.dataset.currencyChoice === currentCurrency;
+
         button.classList.toggle("active", selected);
         button.setAttribute("aria-pressed", String(selected));
     });
-
-    renderProducts();
-    renderFeaturedProducts();
-    renderProductDetails();
-    renderCart();
-    renderCheckoutSummary();
 }
 
-function setupCurrency() {
+
+function setupCurrencyControls() {
     document.querySelectorAll("[data-currency-choice]").forEach(button => {
         button.addEventListener("click", () => {
             setCurrency(button.dataset.currencyChoice);
         });
     });
-
-    setCurrency(activeCurrency);
 }
 
 
-/* ---------- 7. PRODUCT CARD ---------- */
+function refreshRenderedPrices() {
+    document.querySelectorAll("[data-price-id]").forEach(element => {
+        const product = getProductById(element.dataset.priceId);
+
+        if (product) {
+            element.innerHTML = formatDualPrice(product.price);
+        }
+    });
+
+    renderFeaturedProducts();
+    renderProductGrid();
+    renderProductDetails();
+    renderCart();
+}
+
+
+/* =========================================================
+   7. PRODUCT CARD
+   ========================================================= */
 
 function createProductCard(product) {
-    const productName = escapeHTML(product.name);
-    const productImage = escapeHTML(product.image);
-    const productId = escapeHTML(product.id);
-    const productTag = product.tag
-        ? `<span class="product-tag">${escapeHTML(product.tag)}</span>`
-        : "";
-
     return `
         <article class="product-card">
+
             <a
-                class="product-image"
+                class="product-image-link"
                 href="product.html?id=${encodeURIComponent(product.id)}"
-                aria-label="View ${productName}"
+                aria-label="View ${escapeHTML(product.name)}"
             >
-                <img
-                    src="${productImage}"
-                    alt="${productName}"
-                    loading="lazy"
-                    decoding="async"
-                >
-                ${productTag}
+                <div class="product-image-wrap">
+                    <img
+                        src="${escapeHTML(product.image)}"
+                        alt="${escapeHTML(product.name)}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='assets/images/product-placeholder.jpg';"
+                    >
+                </div>
             </a>
 
             <div class="product-info">
-                <p class="product-category">
+
+                <span class="product-category">
                     ${escapeHTML(product.category)}
-                </p>
+                </span>
 
                 <h3>
                     <a href="product.html?id=${encodeURIComponent(product.id)}">
-                        ${productName}
+                        ${escapeHTML(product.name)}
                     </a>
                 </h3>
 
-                <div class="product-price">
-                    ${displayPrice(product.price)}
+                <div
+                    class="product-price"
+                    data-price-id="${escapeHTML(product.id)}"
+                >
+                    ${formatDualPrice(product.price)}
                 </div>
 
-                <div class="product-actions">
-                    <button
-                        class="btn btn-outline add-to-cart"
-                        type="button"
-                        data-add-cart="${productId}"
-                    >
-                        Add to Bag
-                    </button>
-                </div>
+                <button
+                    class="add-to-cart-btn"
+                    type="button"
+                    data-add-cart="${escapeHTML(product.id)}"
+                >
+                    Add to Bag
+                </button>
+
             </div>
+
         </article>
     `;
 }
 
 
-/* ---------- 8. FEATURED PRODUCTS ---------- */
+/* =========================================================
+   8. FEATURED PRODUCTS
+   ========================================================= */
 
 function renderFeaturedProducts() {
     const container = document.getElementById("featuredProducts");
+
     if (!container) return;
 
     const featured = PRODUCTS.filter(product =>
-        ["Bestseller", "Signature", "New", "Featured"].includes(product.tag)
+        ["Bestseller", "Signature", "Exclusive", "Trending"].includes(product.tag)
     ).slice(0, 8);
 
     container.innerHTML = featured.map(createProductCard).join("");
 }
 
 
-/* ---------- 9. SHOP PAGE AND FILTERING ---------- */
+/* =========================================================
+   9. SHOP PAGE — SEARCH, FILTER AND SORT
+   ========================================================= */
 
 function syncCategoryFilter() {
     const filter = document.getElementById("categoryFilter");
+
     if (!filter) return;
 
-    const currentValue = filter.value;
+    const categories = [
+        "All",
+        "Clothing",
+        "Handbags",
+        "Shoes",
+        "Watches",
+        "Accessories",
+        "Beauty"
+    ];
 
-    const categories = ["All", "Clothing", "Handbags", "Shoes", "Lifestyle"];
+    const currentValue = filter.value;
 
     filter.innerHTML = categories.map(category => {
         const value = category === "All" ? "" : category;
@@ -823,17 +1003,15 @@ function syncCategoryFilter() {
         `;
     }).join("");
 
-    const params = new URLSearchParams(window.location.search);
-    const requestedCategory = params.get("category");
+    const requestedCategory = getQueryParameter("category");
 
-    if (requestedCategory && categories.includes(requestedCategory)) {
-        filter.value = requestedCategory;
-    } else if (categories.some(category =>
-        category !== "All" && category === currentValue
-    )) {
-        filter.value = currentValue;
+    if (categories.includes(requestedCategory)) {
+        filter.value = requestedCategory === "All" ? "" : requestedCategory;
+    } else if (categories.includes(currentValue)) {
+        filter.value = currentValue === "All" ? "" : currentValue;
     }
 }
+
 
 function getFilteredProducts() {
     const searchInput = document.getElementById("productSearch");
@@ -856,216 +1034,122 @@ function getFilteredProducts() {
         const matchesCategory =
             !selectedCategory || product.category === selectedCategory;
 
-        const searchableText = [
-            product.name,
-            product.category,
-            product.subCategory,
-            product.description
-        ].join(" ").toLowerCase();
-
-        const matchesSearch = searchableText.includes(searchTerm);
+        const matchesSearch =
+            product.name.toLowerCase().includes(searchTerm) ||
+            product.category.toLowerCase().includes(searchTerm) ||
+            product.description.toLowerCase().includes(searchTerm);
 
         return matchesCategory && matchesSearch;
     });
 
     if (sortValue === "price-low") {
         filtered.sort((a, b) => a.price - b.price);
-    } else if (sortValue === "price-high") {
+    }
+
+    if (sortValue === "price-high") {
         filtered.sort((a, b) => b.price - a.price);
-    } else if (sortValue === "name") {
+    }
+
+    if (sortValue === "name") {
         filtered.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    if (sortValue === "newest") {
+        filtered.reverse();
     }
 
     return filtered;
 }
 
-function renderProducts() {
-    const container = document.getElementById("productGrid");
-    if (!container) return;
 
-    const filtered = getFilteredProducts();
+function renderProductGrid() {
+    const grid = document.getElementById("productGrid");
 
-    if (filtered.length === 0) {
-        container.innerHTML = `
+    if (!grid) return;
+
+    const products = getFilteredProducts();
+
+    grid.innerHTML = products.length
+        ? products.map(createProductCard).join("")
+        : `
             <div class="empty-state">
                 <h3>No products found</h3>
-                <p>Try another search term or category.</p>
+                <p>Try another search or category.</p>
             </div>
         `;
-    } else {
-        container.innerHTML = filtered.map(createProductCard).join("");
-    }
 
     const count = document.getElementById("productCount");
 
     if (count) {
-        count.textContent = `${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+        count.textContent = `${products.length} products`;
     }
 }
 
-function setupProductFilters() {
-    const searchInput = document.getElementById("productSearch");
-    const categoryFilter = document.getElementById("categoryFilter");
-    const sortSelect = document.getElementById("sortProducts");
 
+function setupShopControls() {
     syncCategoryFilter();
 
-    if (searchInput) {
-        searchInput.addEventListener("input", renderProducts);
+    const search = document.getElementById("productSearch");
+    const category = document.getElementById("categoryFilter");
+    const sort = document.getElementById("sortProducts");
+
+    if (search) {
+        search.addEventListener("input", renderProductGrid);
     }
 
-    if (categoryFilter) {
-        categoryFilter.addEventListener("change", renderProducts);
+    if (category) {
+        category.addEventListener("change", renderProductGrid);
     }
 
-    if (sortSelect) {
-        sortSelect.addEventListener("change", renderProducts);
+    if (sort) {
+        sort.addEventListener("change", renderProductGrid);
     }
 
-    renderProducts();
+    renderProductGrid();
 }
 
 
-/* ---------- 10. CART STORAGE ---------- */
+/* =========================================================
+   10. CART STORAGE
+   ========================================================= */
 
 function loadCart() {
     try {
         const savedCart = JSON.parse(
-            localStorage.getItem(VELORA_CONFIG.cartKey) || "[]"
+            localStorage.getItem(VELORA_CONFIG.cartKey)
         );
 
         if (!Array.isArray(savedCart)) return [];
 
-        /*
-           Remove old or invalid product IDs from previously
-           saved carts. This prevents discontinued catalogue
-           entries from appearing as broken cart items.
-        */
-
         return savedCart
             .filter(item =>
                 item &&
-                getProductById(item.id) &&
-                Number.isInteger(Number(item.quantity)) &&
-                Number(item.quantity) > 0
+                typeof item.id === "string" &&
+                getProductById(item.id)
             )
             .map(item => ({
-                id: String(item.id),
-                quantity: Math.min(Number(item.quantity), 99),
-                size: String(item.size || ""),
-                color: String(item.color || "")
+                id: item.id,
+                quantity: Math.max(1, Math.min(99, Number(item.quantity) || 1)),
+                size: item.size || "",
+                colour: item.colour || ""
             }));
+
     } catch (error) {
+        console.warn("VELORA: Could not load saved cart.", error);
         return [];
     }
 }
 
+
 function saveCart() {
-    try {
-        localStorage.setItem(
-            VELORA_CONFIG.cartKey,
-            JSON.stringify(cart)
-        );
-    } catch (error) {
-        console.warn("Shopping bag could not be saved on this device.");
-    }
-}
-
-function addToCart(productId, quantity = 1, size = "", color = "") {
-    const product = getProductById(productId);
-
-    if (!product) return;
-
-    const safeQuantity = Math.max(
-        1,
-        Math.min(99, parseInt(quantity, 10) || 1)
+    localStorage.setItem(
+        VELORA_CONFIG.cartKey,
+        JSON.stringify(cart)
     );
 
-    const existingItem = cart.find(item =>
-        item.id === product.id &&
-        item.size === size &&
-        item.color === color
-    );
-
-    if (existingItem) {
-        existingItem.quantity = Math.min(
-            99,
-            existingItem.quantity + safeQuantity
-        );
-    } else {
-        cart.push({
-            id: product.id,
-            quantity: safeQuantity,
-            size,
-            color
-        });
-    }
-
-    saveCart();
-    updateCartCount();
-
-    const message = document.getElementById("cartMessage");
-
-    if (message) {
-        showMessage(message, `${product.name} added to your bag.`, "success");
-    }
-}
-
-function removeFromCart(productId, size = "", color = "") {
-    cart = cart.filter(item => !(
-        item.id === productId &&
-        item.size === size &&
-        item.color === color
-    ));
-
-    saveCart();
-    renderCart();
     updateCartCount();
 }
 
-function updateCartQuantity(productId, quantity, size = "", color = "") {
-    const item = cart.find(cartItem =>
-        cartItem.id === productId &&
-        cartItem.size === size &&
-        cartItem.color === color
-    );
-
-    if (!item) return;
-
-    const newQuantity = parseInt(quantity, 10);
-
-    if (!Number.isFinite(newQuantity) || newQuantity <= 0) {
-        removeFromCart(productId, size, color);
-        return;
-    }
-
-    item.quantity = Math.min(99, newQuantity);
-
-    saveCart();
-    renderCart();
-    updateCartCount();
-}
-
-function getCartItems() {
-    return cart.map(item => {
-        const product = getProductById(item.id);
-
-        if (!product) return null;
-
-        return {
-            ...item,
-            product,
-            lineTotal: product.price * item.quantity
-        };
-    }).filter(Boolean);
-}
-
-function getCartTotal() {
-    return getCartItems().reduce(
-        (total, item) => total + item.lineTotal,
-        0
-    );
-}
 
 function updateCartCount() {
     const count = cart.reduce(
@@ -1079,46 +1163,136 @@ function updateCartCount() {
 }
 
 
-/* ---------- 11. CART PAGE ---------- */
+/* =========================================================
+   11. ADDING AND REMOVING PRODUCTS
+   ========================================================= */
+
+function addToCart(id, quantity = 1, size = "", colour = "") {
+    const product = getProductById(id);
+
+    if (!product) return;
+
+    const safeQuantity = Math.max(
+        1,
+        Math.min(99, Number(quantity) || 1)
+    );
+
+    const existingItem = cart.find(item =>
+        item.id === id &&
+        item.size === size &&
+        item.colour === colour
+    );
+
+    if (existingItem) {
+        existingItem.quantity = Math.min(
+            99,
+            existingItem.quantity + safeQuantity
+        );
+    } else {
+        cart.push({
+            id,
+            quantity: safeQuantity,
+            size,
+            colour
+        });
+    }
+
+    saveCart();
+    renderCart();
+
+    alert(`${product.name} added to your bag.`);
+}
+
+
+function removeFromCart(index) {
+    if (index < 0 || index >= cart.length) return;
+
+    cart.splice(index, 1);
+
+    saveCart();
+    renderCart();
+}
+
+
+function changeCartQuantity(index, quantity) {
+    if (!cart[index]) return;
+
+    const safeQuantity = Math.max(
+        1,
+        Math.min(99, Number(quantity) || 1)
+    );
+
+    cart[index].quantity = safeQuantity;
+
+    saveCart();
+    renderCart();
+}
+
+
+/* =========================================================
+   12. CART TOTALS
+   ========================================================= */
+
+function getCartSubtotal() {
+    return cart.reduce((total, item) => {
+        const product = getProductById(item.id);
+
+        return total + (product ? product.price * item.quantity : 0);
+    }, 0);
+}
+
+
+/* =========================================================
+   13. CART PAGE
+   ========================================================= */
 
 function renderCart() {
     const container = document.getElementById("cartItems");
-    const subtotalElement = document.getElementById("cartSubtotal");
-    const totalElement = document.getElementById("cartTotal");
 
     if (!container) return;
 
-    const items = getCartItems();
-
-    if (items.length === 0) {
+    if (!cart.length) {
         container.innerHTML = `
             <div class="empty-state">
-                <h2>Your bag is currently empty</h2>
-                <p>Discover pieces selected for timeless style.</p>
-                <a href="shop.html" class="btn btn-primary">Explore Collection</a>
+                <h3>Your shopping bag is empty</h3>
+                <p>Discover something special in the VELORA collection.</p>
+                <a href="shop.html" class="primary-btn">Explore Collection</a>
             </div>
         `;
     } else {
-        container.innerHTML = items.map(item => {
-            const product = item.product;
+        container.innerHTML = cart.map((item, index) => {
+            const product = getProductById(item.id);
+
+            if (!product) return "";
 
             return `
                 <article class="cart-item">
-                    <a href="product.html?id=${encodeURIComponent(product.id)}">
-                        <img
-                            src="${escapeHTML(product.image)}"
-                            alt="${escapeHTML(product.name)}"
-                            loading="lazy"
-                        >
-                    </a>
+
+                    <img
+                        src="${escapeHTML(product.image)}"
+                        alt="${escapeHTML(product.name)}"
+                        onerror="this.onerror=null;this.src='assets/images/product-placeholder.jpg';"
+                    >
 
                     <div class="cart-item-info">
+
                         <h3>${escapeHTML(product.name)}</h3>
 
-                        <p>${displayPrice(product.price)}</p>
+                        <p>${escapeHTML(product.category)}</p>
 
-                        ${item.size ? `<p>Size: ${escapeHTML(item.size)}</p>` : ""}
-                        ${item.color ? `<p>Colour: ${escapeHTML(item.color)}</p>` : ""}
+                        ${item.size
+                            ? `<p>Size: ${escapeHTML(item.size)}</p>`
+                            : ""
+                        }
+
+                        ${item.colour
+                            ? `<p>Colour: ${escapeHTML(item.colour)}</p>`
+                            : ""
+                        }
+
+                        <div class="cart-item-price">
+                            ${formatDualPrice(product.price)}
+                        </div>
 
                         <label>
                             Quantity
@@ -1127,53 +1301,56 @@ function renderCart() {
                                 min="1"
                                 max="99"
                                 value="${item.quantity}"
-                                data-cart-quantity="${escapeHTML(product.id)}"
-                                data-cart-size="${escapeHTML(item.size)}"
-                                data-cart-color="${escapeHTML(item.color)}"
+                                data-cart-quantity="${index}"
                             >
                         </label>
 
                         <button
                             type="button"
-                            class="remove-item"
-                            data-remove-cart="${escapeHTML(product.id)}"
-                            data-remove-size="${escapeHTML(item.size)}"
-                            data-remove-color="${escapeHTML(item.color)}"
+                            class="remove-cart-btn"
+                            data-remove-cart="${index}"
                         >
                             Remove
                         </button>
+
                     </div>
 
                     <div class="cart-item-total">
-                        ${displayPrice(item.lineTotal)}
+                        ${formatDualPrice(product.price * item.quantity)}
                     </div>
+
                 </article>
             `;
         }).join("");
     }
 
-    const subtotal = getCartTotal();
+    const subtotal = getCartSubtotal();
+
+    const subtotalElement = document.getElementById("cartSubtotal");
+    const totalElement = document.getElementById("cartTotal");
 
     if (subtotalElement) {
-        subtotalElement.innerHTML = displayPrice(subtotal);
+        subtotalElement.innerHTML = formatDualPrice(subtotal);
     }
 
     if (totalElement) {
-        totalElement.innerHTML = displayPrice(subtotal);
+        totalElement.innerHTML = formatDualPrice(subtotal);
     }
 
     updateCartCount();
 }
 
 
-/* ---------- 12. PRODUCT DETAILS PAGE ---------- */
+/* =========================================================
+   14. PRODUCT DETAILS PAGE
+   ========================================================= */
 
 function renderProductDetails() {
     const container = document.getElementById("productDetails");
+
     if (!container) return;
 
-    const params = new URLSearchParams(window.location.search);
-    const productId = params.get("id") || params.get("product");
+    const productId = getQueryParameter("id");
     const product = getProductById(productId);
 
     if (!product) {
@@ -1181,159 +1358,235 @@ function renderProductDetails() {
             <div class="empty-state">
                 <h2>Product not found</h2>
                 <p>This product may no longer be available.</p>
-                <a href="shop.html" class="btn btn-primary">Return to Shop</a>
+                <a href="shop.html">Return to Shop</a>
             </div>
         `;
+
         return;
     }
 
-    const sizeOptions = product.sizes.map(size => `
-        <option value="${escapeHTML(size)}">${escapeHTML(size)}</option>
-    `).join("");
-
-    const colorOptions = product.colors.map(color => `
-        <option value="${escapeHTML(color)}">${escapeHTML(color)}</option>
-    `).join("");
+    const sizes = product.sizes || [];
+    const colours = product.colours || [];
 
     container.innerHTML = `
         <div class="product-detail-layout">
-            <div class="product-gallery">
+
+            <div class="product-detail-image">
                 <img
                     src="${escapeHTML(product.image)}"
                     alt="${escapeHTML(product.name)}"
+                    onerror="this.onerror=null;this.src='assets/images/product-placeholder.jpg';"
                 >
             </div>
 
             <div class="product-detail-info">
-                <p class="product-category">
+
+                <span class="product-category">
                     ${escapeHTML(product.category)}
-                    ${product.subCategory ? ` / ${escapeHTML(product.subCategory)}` : ""}
-                </p>
+                </span>
 
                 <h1>${escapeHTML(product.name)}</h1>
 
-                <div class="product-price">
-                    ${displayPrice(product.price)}
+                <div class="product-detail-price">
+                    ${formatDualPrice(product.price)}
                 </div>
 
                 <p>${escapeHTML(product.description)}</p>
 
-                <div class="product-option">
-                    <label for="detailSize">Size</label>
+                ${sizes.length ? `
+                    <label for="detailSize">Select Size</label>
                     <select id="detailSize">
-                        ${sizeOptions}
+                        <option value="">Choose a size</option>
+                        ${sizes.map(size => `
+                            <option value="${escapeHTML(size)}">
+                                ${escapeHTML(size)}
+                            </option>
+                        `).join("")}
                     </select>
-                </div>
+                ` : ""}
 
-                <div class="product-option">
-                    <label for="detailColour">Colour</label>
+                ${colours.length ? `
+                    <label for="detailColour">Select Colour</label>
                     <select id="detailColour">
-                        ${colorOptions}
+                        <option value="">Choose a colour</option>
+                        ${colours.map(colour => `
+                            <option value="${escapeHTML(colour)}">
+                                ${escapeHTML(colour)}
+                            </option>
+                        `).join("")}
                     </select>
-                </div>
+                ` : ""}
 
-                <div class="product-option">
-                    <label for="detailQuantity">Quantity</label>
-                    <input
-                        id="detailQuantity"
-                        type="number"
-                        min="1"
-                        max="99"
-                        value="1"
-                    >
-                </div>
+                <label for="detailQuantity">Quantity</label>
+                <input
+                    type="number"
+                    id="detailQuantity"
+                    min="1"
+                    max="99"
+                    value="1"
+                >
 
                 <button
-                    id="detailAddToCart"
-                    class="btn btn-primary"
                     type="button"
-                    data-detail-product="${escapeHTML(product.id)}"
+                    id="detailAddToCart"
+                    class="primary-btn"
+                    data-product-id="${escapeHTML(product.id)}"
                 >
                     Add to Bag
                 </button>
 
-                <p id="cartMessage" class="form-message" aria-live="polite"></p>
             </div>
+
         </div>
     `;
 }
 
 
-/* ---------- 13. CHECKOUT SUMMARY ---------- */
+function addProductDetailsToCart() {
+    const button = document.getElementById("detailAddToCart");
 
-function renderCheckoutSummary() {
-    const container = document.getElementById("checkoutSummary");
-    if (!container) return;
+    if (!button) return;
 
-    const items = getCartItems();
+    const id = button.dataset.productId;
 
-    if (items.length === 0) {
-        container.innerHTML = `
-            <p>Your bag is empty.</p>
-            <a href="shop.html">Continue shopping</a>
-        `;
+    const quantityInput = document.getElementById("detailQuantity");
+    const sizeInput = document.getElementById("detailSize");
+    const colourInput = document.getElementById("detailColour");
+
+    const product = getProductById(id);
+
+    if (!product) return;
+
+    const size = sizeInput ? sizeInput.value : "";
+    const colour = colourInput ? colourInput.value : "";
+
+    if (product.sizes && !size) {
+        alert("Please select a size.");
         return;
     }
 
-    const rows = items.map(item => `
-        <div class="checkout-summary-item">
-            <span>
-                ${escapeHTML(item.product.name)}
-                × ${item.quantity}
-            </span>
-            <strong>${displayPrice(item.lineTotal)}</strong>
-        </div>
-    `).join("");
+    if (product.colours && !colour) {
+        alert("Please select a colour.");
+        return;
+    }
+
+    const quantity = quantityInput
+        ? quantityInput.value
+        : 1;
+
+    addToCart(id, quantity, size, colour);
+}
+
+
+/* =========================================================
+   15. CHECKOUT SUMMARY
+   ========================================================= */
+
+function renderCheckoutSummary() {
+    const container = document.getElementById("checkoutSummary");
+
+    if (!container) return;
+
+    if (!cart.length) {
+        container.innerHTML = `
+            <p>Your shopping bag is currently empty.</p>
+            <a href="shop.html">Continue Shopping</a>
+        `;
+
+        return;
+    }
+
+    const itemsHTML = cart.map(item => {
+        const product = getProductById(item.id);
+
+        if (!product) return "";
+
+        return `
+            <div class="checkout-item">
+                <span>
+                    ${escapeHTML(product.name)}
+                    × ${item.quantity}
+                </span>
+
+                <strong>
+                    ${formatPrice(product.price * item.quantity)}
+                </strong>
+            </div>
+        `;
+    }).join("");
 
     container.innerHTML = `
-        ${rows}
-        <div class="checkout-summary-total">
-            <strong>Order Total</strong>
-            <strong>${displayPrice(getCartTotal())}</strong>
+        <div class="checkout-items">
+            ${itemsHTML}
         </div>
+
+        <div class="checkout-total">
+            <span>Subtotal</span>
+            <strong>${formatDualPrice(getCartSubtotal())}</strong>
+        </div>
+
         <p class="checkout-notice">
-            Demonstration checkout only. No payment will be collected.
+            This is a demonstration checkout. No payment will be processed.
         </p>
     `;
 }
 
+
+/* =========================================================
+   16. CHECKOUT FORM — DEMONSTRATION ONLY
+   ========================================================= */
+
 function setupCheckout() {
     const form = document.getElementById("checkoutForm");
+
     if (!form) return;
+
+    renderCheckoutSummary();
 
     form.addEventListener("submit", event => {
         event.preventDefault();
 
-        if (!form.reportValidity()) return;
+        const message = document.getElementById("checkoutMessage");
 
-        if (getCartItems().length === 0) {
-            alert("Your shopping bag is empty. Please add a product first.");
+        if (!cart.length) {
+            showMessage(
+                message,
+                "Your shopping bag is empty.",
+                "error"
+            );
+
             return;
         }
 
-        const message = document.getElementById("checkoutMessage");
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
 
         showMessage(
             message,
-            "This is a demonstration checkout. No order or payment has been submitted.",
-            "info"
+            "Demo checkout completed for this session. No real order was submitted and no payment was processed.",
+            "success"
         );
+
+        /*
+           IMPORTANT:
+           This demonstration does not send customer information,
+           submit an order, charge a card, or contact VELORA.
+           A secure backend and payment provider are required
+           before real checkout can be enabled.
+        */
     });
 }
 
 
-/* ---------- 14. NEWSLETTER AND CONTACT FORMS ---------- */
-/*
-   These forms are not connected to an email delivery service
-   in this static GitHub Pages version.
-
-   Do not display a false success message suggesting that an
-   email has been sent. A real form service must be connected
-   before email delivery can be claimed.
-*/
+/* =========================================================
+   17. NEWSLETTER FORM
+   ========================================================= */
 
 function setupNewsletter() {
     const form = document.getElementById("newsletterForm");
+
     if (!form) return;
 
     form.addEventListener("submit", event => {
@@ -1343,39 +1596,54 @@ function setupNewsletter() {
         const message = document.getElementById("newsletterMessage");
 
         if (!emailInput || !emailInput.checkValidity()) {
-            emailInput?.reportValidity();
+            if (emailInput) emailInput.reportValidity();
             return;
         }
 
         showMessage(
             message,
-            "Thank you for your interest. Newsletter registration is not connected yet.",
-            "info"
+            "Thank you for your interest in VELORA. Newsletter delivery is not connected yet.",
+            "success"
         );
+
+        form.reset();
     });
 }
 
+
+/* =========================================================
+   18. CONTACT FORM
+   ========================================================= */
+
 function setupContactForm() {
     const form = document.getElementById("contactForm");
+
     if (!form) return;
 
     form.addEventListener("submit", event => {
         event.preventDefault();
 
-        if (!form.reportValidity()) return;
-
         const message = document.getElementById("contactMessage");
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
 
         showMessage(
             message,
-            "Your form is ready, but email delivery has not been connected yet. Please contact velora@gmail.com directly.",
-            "info"
+            "Thank you for contacting VELORA. This demonstration form is not connected to email delivery yet.",
+            "success"
         );
+
+        form.reset();
     });
 }
 
 
-/* ---------- 15. MOBILE NAVIGATION ---------- */
+/* =========================================================
+   19. MOBILE NAVIGATION
+   ========================================================= */
 
 function setupMobileNavigation() {
     const toggle = document.getElementById("menuToggle");
@@ -1386,100 +1654,125 @@ function setupMobileNavigation() {
     toggle.addEventListener("click", () => {
         const isOpen = nav.classList.toggle("active");
 
+        toggle.classList.toggle("active", isOpen);
         toggle.setAttribute("aria-expanded", String(isOpen));
-        toggle.setAttribute(
-            "aria-label",
-            isOpen ? "Close navigation menu" : "Open navigation menu"
-        );
     });
 
     nav.querySelectorAll("a").forEach(link => {
         link.addEventListener("click", () => {
             nav.classList.remove("active");
+            toggle.classList.remove("active");
             toggle.setAttribute("aria-expanded", "false");
-            toggle.setAttribute("aria-label", "Open navigation menu");
         });
     });
 }
 
 
-/* ---------- 16. GLOBAL PRODUCT AND CART CLICKS ---------- */
+/* =========================================================
+   20. GLOBAL BUTTON HANDLERS
+   ========================================================= */
 
 function setupGlobalClickHandlers() {
     document.addEventListener("click", event => {
+
+        /* Add to cart buttons */
+
         const addButton = event.target.closest("[data-add-cart]");
 
         if (addButton) {
-            const productId = addButton.dataset.addCart;
-            addToCart(productId);
+            event.preventDefault();
+
+            addToCart(addButton.dataset.addCart);
+
             return;
         }
 
-        const detailButton = event.target.closest("[data-detail-product]");
 
-        if (detailButton) {
-            const productId = detailButton.dataset.detailProduct;
-
-            const size = document.getElementById("detailSize")?.value || "";
-            const color = document.getElementById("detailColour")?.value || "";
-            const quantity = document.getElementById("detailQuantity")?.value || 1;
-
-            addToCart(productId, quantity, size, color);
-            return;
-        }
+        /* Remove cart buttons */
 
         const removeButton = event.target.closest("[data-remove-cart]");
 
         if (removeButton) {
+            event.preventDefault();
+
             removeFromCart(
-                removeButton.dataset.removeCart,
-                removeButton.dataset.removeSize || "",
-                removeButton.dataset.removeColor || ""
+                Number(removeButton.dataset.removeCart)
             );
+
+            return;
+        }
+
+
+        /* Product details add-to-cart button */
+
+        if (event.target.closest("#detailAddToCart")) {
+            event.preventDefault();
+
+            addProductDetailsToCart();
         }
     });
+
+
+    /* Cart quantity changes */
 
     document.addEventListener("change", event => {
         const quantityInput = event.target.closest("[data-cart-quantity]");
 
         if (!quantityInput) return;
 
-        updateCartQuantity(
-            quantityInput.dataset.cartQuantity,
-            quantityInput.value,
-            quantityInput.dataset.cartSize || "",
-            quantityInput.dataset.cartColor || ""
+        changeCartQuantity(
+            Number(quantityInput.dataset.cartQuantity),
+            quantityInput.value
         );
     });
 }
 
 
-/* ---------- 17. IMAGE ERROR HANDLING ---------- */
+/* =========================================================
+   21. CURRENT YEAR
+   ========================================================= */
 
-function setupImageFallbacks() {
-    document.addEventListener("error", event => {
-        const image = event.target;
+function updateCurrentYear() {
+    const yearElement = document.getElementById("currentYear");
 
-        if (image.tagName !== "IMG") return;
-
-        image.classList.add("image-unavailable");
-        image.alt = image.alt
-            ? `${image.alt} — image unavailable`
-            : "Product image unavailable";
-    }, true);
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
 }
 
 
-/* ---------- 18. INITIALISE WEBSITE ---------- */
+/* =========================================================
+   22. IMAGE FALLBACK
+   ========================================================= */
 
-function initialiseVelora() {
-    setupThemes();
-    setupCurrency();
-    setupMobileNavigation();
+function setupImageFallbacks() {
+    document.querySelectorAll("img").forEach(image => {
+        image.addEventListener("error", () => {
+            if (image.dataset.fallbackApplied) return;
+
+            image.dataset.fallbackApplied = "true";
+
+            image.src = "assets/images/product-placeholder.jpg";
+        });
+    });
+}
+
+
+/* =========================================================
+   23. WEBSITE INITIALIZATION
+   ========================================================= */
+
+function initializeVelora() {
+    loadTheme();
+    loadCurrency();
+
+    setupThemeControls();
+    setupCurrencyControls();
 
     renderFeaturedProducts();
 
-    setupProductFilters();
+    setupShopControls();
+
     renderProductDetails();
     renderCart();
     renderCheckoutSummary();
@@ -1488,10 +1781,30 @@ function initialiseVelora() {
     setupNewsletter();
     setupContactForm();
 
+    setupMobileNavigation();
     setupGlobalClickHandlers();
-    setupImageFallbacks();
 
     updateCartCount();
+    updateCurrentYear();
+
+    setupImageFallbacks();
+
+    console.log("VELORA website initialized successfully.");
+    console.log(`Catalogue loaded: ${PRODUCTS.length} products.`);
 }
 
-document.addEventListener("DOMContentLoaded", initialiseVelora);
+
+/* =========================================================
+   24. START WEBSITE
+   ========================================================= */
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeVelora);
+} else {
+    initializeVelora();
+}
+
+
+/* =========================================================
+   END OF VELORA SCRIPT
+   ========================================================= */
