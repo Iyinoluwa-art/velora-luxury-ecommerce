@@ -5,17 +5,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Discover VELORA's curated luxury collection of clothing, handbags, shoes, watches, fashion accessories and beauty essentials.">
+  <meta
+    name="description"
+    content="Discover VELORA's curated luxury collection of clothing, handbags, shoes, watches, fashion accessories and beauty essentials."
+  >
 
   <meta name="theme-color" content="#f8f6f1">
 
   <title>VELORA | Elevated Luxury, Timeless Style</title>
 
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
 
+  <!-- Shared VELORA stylesheet and JavaScript -->
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -24,12 +32,12 @@
 
   <a class="skip-link" href="#mainContent">Skip to content</a>
 
+  <!-- ANNOUNCEMENT BAR -->
   <div class="announcement-bar">
     A considered collection of fashion and lifestyle essentials
   </div>
 
-  <!-- ================= HEADER ================= -->
-
+  <!-- HEADER -->
   <header class="site-header">
 
     <a class="logo" href="index.html" aria-label="VELORA homepage">
@@ -37,7 +45,7 @@
     </a>
 
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-      <a class="active" href="index.html">Home</a>
+      <a class="active" href="index.html" aria-current="page">Home</a>
       <a href="shop.html">Shop</a>
       <a href="about.html">Our Story</a>
       <a href="contact.html">Contact</a>
@@ -45,7 +53,7 @@
 
     <div class="header-actions">
 
-      <a class="cart-link" href="cart.html">
+      <a class="cart-link" href="cart.html" aria-label="Shopping bag">
         Bag <span class="cart-count" id="cartCount">0</span>
       </a>
 
@@ -66,19 +74,17 @@
 
   </header>
 
-
-  <!-- ================= MAIN CONTENT ================= -->
-
+  <!-- MAIN CONTENT -->
   <main id="mainContent">
 
     <!-- HERO SECTION -->
-
     <section class="hero">
 
       <div class="hero-image">
         <img
           src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2000&q=90"
-          alt="Fashion editorial showing elegant contemporary styling"
+          alt="Contemporary fashion editorial showcasing elegant styling"
+          fetchpriority="high"
         >
       </div>
 
@@ -110,9 +116,7 @@
 
     </section>
 
-
     <!-- BRAND INTRODUCTION -->
-
     <section class="section-padding brand-intro">
 
       <span class="eyebrow">A new perspective on luxury</span>
@@ -134,9 +138,7 @@
 
     </section>
 
-
-    <!-- ================= CATEGORY SECTION ================= -->
-
+    <!-- SIX PRODUCT CATEGORIES -->
     <section class="section-padding categories-section">
 
       <div class="section-heading">
@@ -157,7 +159,6 @@
       <div class="category-grid">
 
         <!-- CATEGORY 1: CLOTHING -->
-
         <a class="category-card" href="shop.html?category=Clothing">
 
           <img
@@ -169,14 +170,12 @@
           <div class="category-overlay">
             <span>01 / STYLE</span>
             <h3>Clothing</h3>
-            <span class="category-arrow">↗</span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
           </div>
 
         </a>
 
-
         <!-- CATEGORY 2: HANDBAGS -->
-
         <a class="category-card" href="shop.html?category=Handbags">
 
           <img
@@ -188,14 +187,12 @@
           <div class="category-overlay">
             <span>02 / DETAILS</span>
             <h3>Handbags</h3>
-            <span class="category-arrow">↗</span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
           </div>
 
         </a>
 
-
         <!-- CATEGORY 3: SHOES -->
-
         <a class="category-card" href="shop.html?category=Shoes">
 
           <img
@@ -207,39 +204,29 @@
           <div class="category-overlay">
             <span>03 / MOVEMENT</span>
             <h3>Shoes</h3>
-            <span class="category-arrow">↗</span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
           </div>
 
         </a>
 
-
-        <!-- TEMPORARY WATCHES MODULE — START -->
-
         <!-- CATEGORY 4: WATCHES -->
-
         <a class="category-card" href="shop.html?category=Watches">
 
           <img
             src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85"
-            alt="Elegant wristwatch from the VELORA watch collection"
+            alt="Elegant wristwatch collection"
             loading="lazy"
           >
 
           <div class="category-overlay">
             <span>04 / TIMELESS</span>
             <h3>Watches</h3>
-            <span class="category-arrow">↗</span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
           </div>
 
         </a>
 
-        <!-- TEMPORARY WATCHES MODULE — END -->
-
-
-        <!-- TEMPORARY ACCESSORIES MODULE — START -->
-
         <!-- CATEGORY 5: ACCESSORIES -->
-
         <a class="category-card" href="shop.html?category=Accessories">
 
           <img
@@ -251,18 +238,12 @@
           <div class="category-overlay">
             <span>05 / FINISHING TOUCHES</span>
             <h3>Accessories</h3>
-            <span class="category-arrow">↗</span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
           </div>
 
         </a>
 
-        <!-- TEMPORARY ACCESSORIES MODULE — END -->
-
-
-        <!-- TEMPORARY BEAUTY MODULE — START -->
-
         <!-- CATEGORY 6: BEAUTY -->
-
         <a class="category-card" href="shop.html?category=Beauty">
 
           <img
@@ -274,21 +255,17 @@
           <div class="category-overlay">
             <span>06 / RADIANCE</span>
             <h3>Beauty</h3>
-            <span class="category-arrow">↗</span>
+            <span class="category-arrow" aria-hidden="true">↗</span>
           </div>
 
         </a>
-
-        <!-- TEMPORARY BEAUTY MODULE — END -->
 
       </div>
 
     </section>
 
-
     <!-- FEATURED PRODUCTS -->
-
-    <section class="section-padding">
+    <section class="section-padding featured-products">
 
       <div class="section-heading">
 
@@ -305,8 +282,7 @@
 
       </div>
 
-      <!-- Products are rendered dynamically by script.js -->
-
+      <!-- Product cards are generated by script.js -->
       <div
         class="product-grid"
         id="featuredProducts"
@@ -315,22 +291,18 @@
 
     </section>
 
+    <!-- ==================================================
+         VELORA LIFESTYLE EDITORIAL MODULE — START
 
-    <!-- EDITORIAL BANNER -->
-
-    <!--
-      VELORA LIFESTYLE EDITORIAL MODULE — START
-
-      This editorial section promotes the wider lifestyle
-      collection. It can be replaced independently later
-      without affecting the product catalogue or shopping system.
-    -->
+         This section can be replaced or removed independently.
+         It does not control the product catalogue or shopping cart.
+         ================================================== -->
 
     <section class="editorial-banner">
 
       <img
         src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=90"
-        alt="Fashion editorial with modern luxury styling"
+        alt="Fashion editorial featuring contemporary luxury styling"
         loading="lazy"
       >
 
@@ -360,9 +332,7 @@
 
     <!-- VELORA LIFESTYLE EDITORIAL MODULE — END -->
 
-
     <!-- VELORA BENEFITS -->
-
     <section class="section-padding">
 
       <div class="section-heading centered">
@@ -411,9 +381,7 @@
 
     </section>
 
-
     <!-- BRAND STATEMENT -->
-
     <section class="section-padding testimonial-section">
 
       <span class="eyebrow">The VELORA feeling</span>
@@ -431,9 +399,7 @@
 
     </section>
 
-
     <!-- NEWSLETTER -->
-
     <section class="section-padding newsletter-section">
 
       <div class="newsletter-content">
@@ -482,16 +448,15 @@
 
   </main>
 
-
-  <!-- ================= FOOTER ================= -->
-
+  <!-- FOOTER -->
   <footer class="site-footer">
 
     <div class="footer-main">
 
+      <!-- BRAND -->
       <div class="footer-brand">
 
-        <a class="logo" href="index.html">
+        <a class="logo" href="index.html" aria-label="VELORA homepage">
           VELORA<span>.</span>
         </a>
 
@@ -502,7 +467,7 @@
 
       </div>
 
-
+      <!-- EXPLORE -->
       <div class="footer-column">
 
         <h3>Explore</h3>
@@ -515,7 +480,7 @@
 
       </div>
 
-
+      <!-- COLLECTIONS -->
       <div class="footer-column">
 
         <h3>Collections</h3>
@@ -527,7 +492,7 @@
 
       </div>
 
-
+      <!-- CUSTOMER CARE -->
       <div class="footer-column">
 
         <h3>Customer Care</h3>
@@ -549,7 +514,7 @@
 
     </div>
 
-
+    <!-- COPYRIGHT -->
     <div class="footer-bottom">
 
       <p>
