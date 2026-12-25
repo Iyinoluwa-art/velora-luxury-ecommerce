@@ -559,3 +559,515 @@ th, td { padding:12px; border-bottom:1px solid var(--color-border); text-align:l
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+
+
+/* =========================================================
+   VELORA — RESPONSIVE CATALOGUE AND IMAGE REFINEMENTS
+   Add this section at the VERY BOTTOM of style.css.
+
+   Purpose:
+   1. Keep product images inside consistent image frames.
+   2. Prevent oversized or distorted product cards.
+   3. Support the 40-product local image catalogue.
+   4. Improve cart and product-detail image presentation.
+   5. Improve mobile and desktop responsiveness.
+
+   This section intentionally preserves the existing themes.
+   ========================================================= */
+
+
+/* ---------- 1. GLOBAL RESPONSIVE SAFEGUARDS ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+main,
+section,
+.container,
+.product-grid,
+.product-card,
+.product-info,
+.product-detail-layout,
+.cart-item {
+    min-width: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* ---------- 2. PRODUCT GRID ---------- */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 26px);
+    width: 100%;
+    align-items: start;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.product-card > a {
+    min-width: 0;
+}
+
+
+/* ---------- 3. PRODUCT IMAGE FRAME ---------- */
+
+/*
+   Product images use a consistent portrait frame.
+   object-fit: contain keeps the full product visible.
+   This is different from hero/editorial images, which
+   should continue using their existing cover styling.
+*/
+
+.product-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--color-surface-soft, #eeebe4);
+    border-radius: inherit;
+    isolation: isolate;
+}
+
+.product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+    padding: 5px;
+    transition: transform 0.45s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.035);
+}
+
+
+/* ---------- 4. PRODUCT LABELS ---------- */
+
+/*
+   The JavaScript catalogue uses .product-tag.
+   The previous stylesheet used .product-badge.
+   Both selectors are supported here to prevent mismatch.
+*/
+
+.product-tag,
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: calc(100% - 24px);
+    padding: 6px 10px;
+    border-radius: 3px;
+    background: var(--color-dark, #292722);
+    color: var(--color-bg, #ffffff);
+    font-size: 0.68rem;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+
+/* ---------- 5. PRODUCT INFORMATION ---------- */
+
+.product-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 13px 0;
+}
+
+.product-info h3 {
+    margin: 0;
+    font-size: clamp(0.88rem, 1.2vw, 1.02rem);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.product-info h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-info h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.product-category {
+    margin: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    opacity: 0.72;
+}
+
+.product-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 9px;
+    min-width: 0;
+    margin-top: 2px;
+}
+
+.price-primary {
+    font-size: 0.98rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.price-secondary {
+    font-size: 0.78rem;
+    opacity: 0.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* ---------- 6. PRODUCT ACTION BUTTONS ---------- */
+
+.product-actions {
+    display: flex;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.product-actions .btn,
+.product-info > .btn,
+.product-actions button {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+}
+
+
+/* ---------- 7. PRODUCT DETAILS IMAGE ---------- */
+
+.product-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+    gap: clamp(24px, 5vw, 64px);
+    width: 100%;
+}
+
+.product-gallery {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--color-surface-soft, #eeebe4);
+}
+
+.product-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 720px;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    object-position: center;
+    padding: 12px;
+}
+
+.product-detail-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.product-detail-info h1 {
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.product-detail-info .product-price {
+    margin: 16px 0;
+}
+
+.product-option {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 15px 0;
+}
+
+.product-option select,
+.product-option input {
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+}
+
+
+/* ---------- 8. SHOPPING CART IMAGE AND LAYOUT ---------- */
+
+.cart-item {
+    display: grid;
+    grid-template-columns: minmax(76px, 112px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(12px, 2vw, 22px);
+    width: 100%;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--color-border, rgba(0, 0, 0, 0.12));
+}
+
+.cart-item > a {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--color-surface-soft, #eeebe4);
+}
+
+.cart-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    padding: 5px;
+}
+
+.cart-item-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.cart-item-info h3 {
+    margin-top: 0;
+    overflow-wrap: anywhere;
+}
+
+.cart-item-info input {
+    width: 76px;
+    max-width: 100%;
+    min-height: 38px;
+}
+
+.cart-item-total {
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.remove-item {
+    margin-top: 9px;
+    padding: 5px 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+
+/* ---------- 9. CHECKOUT SUMMARY ---------- */
+
+.checkout-summary-item,
+.checkout-summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+}
+
+.checkout-summary-item span,
+.checkout-summary-item strong,
+.checkout-summary-total strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.checkout-summary-total {
+    border-top: 1px solid var(--color-border, rgba(0, 0, 0, 0.15));
+    margin-top: 8px;
+    padding-top: 16px;
+}
+
+.checkout-notice {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    opacity: 0.75;
+}
+
+
+/* ---------- 10. EMPTY STATES AND FORM MESSAGES ---------- */
+
+.empty-state {
+    width: 100%;
+    max-width: 620px;
+    margin: 35px auto;
+    padding: clamp(20px, 4vw, 38px);
+    text-align: center;
+}
+
+.empty-state h2,
+.empty-state h3 {
+    overflow-wrap: anywhere;
+}
+
+.form-message {
+    max-width: 100%;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.image-unavailable {
+    opacity: 0.35;
+}
+
+
+/* ---------- 11. TABLET RESPONSIVENESS ---------- */
+
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .product-detail-layout {
+        gap: 28px;
+    }
+}
+
+
+/* ---------- 12. MOBILE RESPONSIVENESS ---------- */
+
+@media (max-width: 760px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px 12px;
+    }
+
+    .product-image {
+        aspect-ratio: 4 / 5;
+    }
+
+    .product-info {
+        padding-top: 10px;
+        gap: 6px;
+    }
+
+    .product-info h3 {
+        font-size: 0.88rem;
+    }
+
+    .price-primary {
+        font-size: 0.88rem;
+    }
+
+    .price-secondary {
+        font-size: 0.73rem;
+    }
+
+    .product-tag,
+    .product-badge {
+        top: 8px;
+        left: 8px;
+        padding: 5px 7px;
+        font-size: 0.59rem;
+    }
+
+    .product-detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .product-gallery img {
+        max-height: 560px;
+    }
+
+    .cart-item {
+        grid-template-columns: 82px minmax(0, 1fr);
+        align-items: start;
+        gap: 12px;
+    }
+
+    .cart-item-total {
+        grid-column: 2;
+        text-align: left;
+        margin-top: -5px;
+    }
+}
+
+
+/* ---------- 13. SMALL MOBILE SCREENS ---------- */
+
+@media (max-width: 380px) {
+    .product-grid {
+        gap: 14px 9px;
+    }
+
+    .product-info h3 {
+        font-size: 0.81rem;
+    }
+
+    .price-primary {
+        font-size: 0.82rem;
+    }
+
+    .price-secondary {
+        font-size: 0.68rem;
+    }
+
+    .product-actions .btn,
+    .product-info > .btn {
+        min-height: 40px;
+        padding: 9px 7px;
+        font-size: 0.76rem;
+    }
+
+    .cart-item {
+        grid-template-columns: 70px minmax(0, 1fr);
+    }
+}
+
+
+/* ---------- 14. REDUCED MOTION ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .product-image img {
+        transition: none;
+    }
+
+    .product-card:hover .product-image img {
+        transform: none;
+    }
+}
+
