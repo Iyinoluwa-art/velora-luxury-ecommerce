@@ -16,7 +16,6 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
-
     <script src="script.js" defer></script>
 </head>
 
@@ -26,6 +25,7 @@
         Discover timeless luxury with VELORA.
     </div>
 
+    <!-- HEADER -->
     <header class="site-header">
         <div class="container header-inner">
 
@@ -48,7 +48,7 @@
                 <a href="index.html">Home</a>
                 <a href="shop.html">Shop</a>
                 <a href="about.html">Our Story</a>
-                <a href="contact.html" class="active">Contact</a>
+                <a href="contact.html" class="active" aria-current="page">Contact</a>
                 <a href="cart.html" class="nav-cart">
                     Bag <span id="cartCount" class="cart-count">0</span>
                 </a>
@@ -59,11 +59,12 @@
 
     <main>
 
-        <!-- Contact Hero -->
+        <!-- CONTACT HERO -->
         <section class="page-hero">
             <div class="container">
                 <p class="eyebrow">WE ARE HERE FOR YOU</p>
                 <h1>Let's Connect</h1>
+
                 <p class="page-description">
                     Exceptional experiences begin with thoughtful conversations.
                     Reach out to VELORA and let us assist you.
@@ -71,11 +72,11 @@
             </div>
         </section>
 
-        <!-- Contact Content -->
+        <!-- CONTACT INFORMATION AND FORM -->
         <section class="contact-section section-padding">
             <div class="container contact-layout">
 
-                <!-- Contact Information -->
+                <!-- CONTACT INFORMATION -->
                 <div class="contact-information">
 
                     <p class="eyebrow">CUSTOMER CARE</p>
@@ -84,13 +85,13 @@
                     <p>
                         Whether you have a question about a product, need help
                         navigating our collection, or simply want to know more
-                        about VELORA, our contact page is here to help.
+                        about VELORA, we are here to help.
                     </p>
 
                     <div class="contact-info-list">
 
                         <div class="contact-info-item">
-                            <span class="contact-info-icon">✧</span>
+                            <span class="contact-info-icon" aria-hidden="true">✧</span>
                             <div>
                                 <h3>Product Enquiries</h3>
                                 <p>
@@ -101,18 +102,18 @@
                         </div>
 
                         <div class="contact-info-item">
-                            <span class="contact-info-icon">◇</span>
+                            <span class="contact-info-icon" aria-hidden="true">◇</span>
                             <div>
                                 <h3>Shopping Assistance</h3>
                                 <p>
                                     Need help finding a piece or navigating
-                                    your shopping experience?
+                                    your shopping experience? Contact us.
                                 </p>
                             </div>
                         </div>
 
                         <div class="contact-info-item">
-                            <span class="contact-info-icon">○</span>
+                            <span class="contact-info-icon" aria-hidden="true">○</span>
                             <div>
                                 <h3>General Enquiries</h3>
                                 <p>
@@ -122,6 +123,30 @@
                             </div>
                         </div>
 
+                    </div>
+
+                    <!-- DIRECT CONTACT DETAILS -->
+                    <div class="contact-note">
+                        <h3>Get in Touch</h3>
+
+                        <p>
+                            <strong>Email:</strong><br>
+                            <a href="mailto:velora@gmail.com">
+                                velora@gmail.com
+                            </a>
+                        </p>
+
+                        <p>
+                            <strong>Telephone:</strong><br>
+                            <a href="tel:+2348036612554">
+                                08036612554
+                            </a>
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong><br>
+                            Victoria Island, Lagos State, Nigeria.
+                        </p>
                     </div>
 
                     <div class="contact-note">
@@ -135,7 +160,7 @@
 
                 </div>
 
-                <!-- Contact Form -->
+                <!-- CONTACT FORM -->
                 <div class="contact-form-wrapper">
 
                     <div class="form-heading">
@@ -208,7 +233,13 @@
                         ></p>
 
                         <p class="form-disclaimer">
-                            Please avoid submitting sensitive personal or payment information.
+                            Please avoid submitting sensitive personal or
+                            payment information.
+                        </p>
+
+                        <p class="form-disclaimer">
+                            You can also contact us directly at
+                            <a href="mailto:velora@gmail.com">velora@gmail.com</a>.
                         </p>
 
                     </form>
@@ -218,11 +249,16 @@
             </div>
         </section>
 
-        <!-- Closing Statement -->
+        <!-- CLOSING STATEMENT -->
         <section class="editorial-section">
             <div class="container editorial-content">
                 <p class="eyebrow">THE VELORA EXPERIENCE</p>
-                <h2>Luxury is not only what you discover. It is how you are welcomed.</h2>
+
+                <h2>
+                    Luxury is not only what you discover.
+                    It is how you are welcomed.
+                </h2>
+
                 <a href="shop.html" class="btn btn-outline">
                     Explore Our Collection
                 </a>
@@ -231,7 +267,7 @@
 
     </main>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer class="site-footer">
         <div class="container footer-main">
 
@@ -259,12 +295,20 @@
         </div>
 
         <div class="container footer-bottom">
-            <p>© <span id="currentYear">2026</span> VELORA. All rights reserved.</p>
+            <p>
+                © <span id="currentYear">2026</span>
+                VELORA. All rights reserved.
+            </p>
             <p>Luxury, Redefined.</p>
         </div>
     </footer>
 
-    <div id="veloraMessage" class="site-message" role="status" aria-live="polite"></div>
+    <div
+        id="veloraMessage"
+        class="site-message"
+        role="status"
+        aria-live="polite"
+    ></div>
 
 </body>
 </html>
