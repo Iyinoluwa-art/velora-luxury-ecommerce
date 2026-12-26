@@ -6,28 +6,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Your Shopping Bag | VELORA</title>
-    <meta name="description" content="Review your selected luxury fashion and lifestyle pieces in your VELORA shopping bag.">
+    <meta
+        name="description"
+        content="Review your selected luxury fashion and lifestyle pieces in your VELORA shopping bag."
+    >
 
     <meta name="theme-color" content="#f8f6f1">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
     <link rel="stylesheet" href="style.css">
-
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Announcement Bar -->
+    <!-- =====================================================
+         ANNOUNCEMENT BAR
+         ===================================================== -->
     <div class="announcement-bar">
         Discover timeless luxury with VELORA.
     </div>
 
-    <!-- Header -->
+
+    <!-- =====================================================
+         SITE HEADER
+         Shared navigation across all VELORA pages.
+         ===================================================== -->
     <header class="site-header">
         <div class="container header-inner">
 
@@ -38,6 +49,7 @@
             <button
                 class="menu-toggle"
                 id="menuToggle"
+                type="button"
                 aria-label="Toggle navigation"
                 aria-expanded="false"
                 aria-controls="mainNav"
@@ -46,69 +58,108 @@
                 <span></span>
             </button>
 
-            <nav class="main-nav" id="mainNav">
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
                 <a href="index.html">Home</a>
                 <a href="shop.html">Shop</a>
                 <a href="about.html">Our Story</a>
                 <a href="contact.html">Contact</a>
-                <a href="cart.html" class="nav-cart active">
-                    Bag <span id="cartCount" class="cart-count">0</span>
+
+                <a href="cart.html" class="nav-cart active" aria-current="page">
+                    Bag
+                    <span id="cartCount" class="cart-count">0</span>
                 </a>
             </nav>
 
         </div>
     </header>
 
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
     <main>
 
         <!-- Page Heading -->
         <section class="page-hero">
             <div class="container">
+
                 <p class="eyebrow">YOUR SELECTION</p>
+
                 <h1>Your Shopping Bag</h1>
+
                 <p class="page-description">
                     A collection of pieces chosen to reflect your personal style.
                 </p>
+
             </div>
         </section>
 
-        <!-- Shopping Cart -->
+
+        <!-- =================================================
+             SHOPPING CART
+             JavaScript renders cart products inside #cartItems.
+             Keep the IDs below unchanged.
+             ================================================= -->
         <section class="cart-section section-padding">
             <div class="container">
 
                 <div class="cart-layout">
 
-                    <!-- Cart Items -->
+                    <!-- CART ITEMS -->
                     <div class="cart-main">
 
                         <div class="section-heading cart-heading">
+
                             <h2>Your Items</h2>
+
                             <a href="shop.html" class="text-link">
                                 Continue Shopping
                             </a>
+
                         </div>
 
-                        <div id="cartItems" class="cart-items">
+                        <!-- Dynamic cart products -->
+                        <div
+                            id="cartItems"
+                            class="cart-items"
+                            aria-live="polite"
+                            aria-label="Items in your shopping bag"
+                        >
                             <!-- Cart items are rendered by script.js -->
                         </div>
 
+
+                        <!-- EMPTY CART MESSAGE -->
                         <div id="cartEmpty" class="empty-state" hidden>
-                            <div class="empty-state-icon">✧</div>
+
+                            <div class="empty-state-icon" aria-hidden="true">
+                                ✧
+                            </div>
+
                             <h3>Your bag is waiting to be filled.</h3>
+
                             <p>
-                                Explore the VELORA collection and discover something exceptional.
+                                Explore the VELORA collection and discover
+                                something exceptional.
                             </p>
+
                             <a href="shop.html" class="btn btn-primary">
                                 Explore Collection
                             </a>
+
                         </div>
 
                     </div>
 
-                    <!-- Cart Summary -->
-                    <aside id="cartSummary" class="cart-summary">
 
-                        <h2>Order Summary</h2>
+                    <!-- ORDER SUMMARY -->
+                    <aside
+                        id="cartSummary"
+                        class="cart-summary"
+                        aria-labelledby="cartSummaryTitle"
+                    >
+
+                        <h2 id="cartSummaryTitle">Order Summary</h2>
 
                         <div class="summary-row">
                             <span>Subtotal</span>
@@ -126,19 +177,26 @@
                         </div>
 
                         <p class="summary-note">
-                            Delivery charges and final order details will be confirmed before purchase.
+                            Delivery charges and final order details will
+                            be confirmed before purchase.
                         </p>
 
-                        <a href="checkout.html" class="btn btn-primary btn-full">
+                        <a
+                            href="checkout.html"
+                            class="btn btn-primary btn-full"
+                        >
                             Proceed to Checkout
                         </a>
 
-                        <a href="shop.html" class="btn btn-outline btn-full">
+                        <a
+                            href="shop.html"
+                            class="btn btn-outline btn-full"
+                        >
                             Continue Shopping
                         </a>
 
                         <div class="cart-assurance">
-                            <span>✧</span>
+                            <span aria-hidden="true">✧</span>
                             Thoughtfully curated. Elegantly presented.
                         </div>
 
@@ -149,26 +207,49 @@
             </div>
         </section>
 
-        <!-- Brand Assurance -->
+
+        <!-- =================================================
+             BRAND ASSURANCE
+             ================================================= -->
         <section class="benefits-section">
             <div class="container benefits-grid">
 
                 <div class="benefit-item">
-                    <span class="benefit-icon">✧</span>
+
+                    <span class="benefit-icon" aria-hidden="true">✧</span>
+
                     <h3>Curated Luxury</h3>
-                    <p>Discover pieces selected for timeless style.</p>
+
+                    <p>
+                        Discover pieces selected for timeless style.
+                    </p>
+
                 </div>
 
+
                 <div class="benefit-item">
-                    <span class="benefit-icon">◇</span>
+
+                    <span class="benefit-icon" aria-hidden="true">◇</span>
+
                     <h3>Personal Expression</h3>
-                    <p>Find pieces that complement your individuality.</p>
+
+                    <p>
+                        Find pieces that complement your individuality.
+                    </p>
+
                 </div>
 
+
                 <div class="benefit-item">
-                    <span class="benefit-icon">○</span>
+
+                    <span class="benefit-icon" aria-hidden="true">○</span>
+
                     <h3>Elegant Experience</h3>
-                    <p>Enjoy a shopping experience designed around you.</p>
+
+                    <p>
+                        Enjoy a shopping experience designed around you.
+                    </p>
+
                 </div>
 
             </div>
@@ -176,40 +257,72 @@
 
     </main>
 
-    <!-- Footer -->
+
+    <!-- =====================================================
+         SITE FOOTER
+         ===================================================== -->
     <footer class="site-footer">
+
         <div class="container footer-main">
 
             <div class="footer-brand">
-                <a href="index.html" class="logo footer-logo">VELORA</a>
+
+                <a href="index.html" class="logo footer-logo">
+                    VELORA
+                </a>
+
                 <p>
                     Luxury fashion and lifestyle, thoughtfully redefined.
                 </p>
+
             </div>
 
+
             <div class="footer-links">
+
                 <h3>Explore</h3>
+
                 <a href="shop.html">Shop Collection</a>
                 <a href="about.html">Our Story</a>
                 <a href="contact.html">Contact Us</a>
+
             </div>
 
+
             <div class="footer-links">
+
                 <h3>Your Experience</h3>
+
                 <a href="cart.html">Shopping Bag</a>
                 <a href="checkout.html">Checkout</a>
                 <a href="index.html#newsletter">Newsletter</a>
+
             </div>
 
         </div>
 
+
         <div class="container footer-bottom">
-            <p>© <span id="currentYear">2026</span> VELORA. All rights reserved.</p>
+
+            <p>
+                © <span id="currentYear">2026</span>
+                VELORA. All rights reserved.
+            </p>
+
             <p>Luxury, Redefined.</p>
+
         </div>
+
     </footer>
 
-    <div id="veloraMessage" class="site-message" role="status" aria-live="polite"></div>
+
+    <!-- Shared notification area -->
+    <div
+        id="veloraMessage"
+        class="site-message"
+        role="status"
+        aria-live="polite"
+    ></div>
 
 </body>
 </html>
