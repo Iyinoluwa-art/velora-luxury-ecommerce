@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Our Story | VELORA</title>
+
     <meta
         name="description"
-        content="Discover the VELORA story. Explore our vision of timeless elegance, personal expression, thoughtful design and contemporary luxury."
+        content="Discover the VELORA story: timeless elegance, personal expression, thoughtful design and contemporary luxury."
     >
 
     <meta name="theme-color" content="#f8f6f1">
-
-    <title>Our Story | VELORA</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,6 @@
     >
 
     <link rel="stylesheet" href="style.css">
-
     <script src="script.js" defer></script>
 </head>
 
@@ -31,16 +30,18 @@
 
     <!-- ANNOUNCEMENT BAR -->
     <div class="announcement-bar">
-        <p>Discover timeless luxury. Welcome to VELORA.</p>
+        Discover timeless luxury with VELORA.
     </div>
 
 
-    <!-- HEADER -->
+    <!-- =====================================================
+         SHARED SITE HEADER
+         ===================================================== -->
     <header class="site-header">
 
-        <div class="header-inner">
+        <div class="container header-inner">
 
-            <a href="index.html" class="logo" aria-label="VELORA homepage">
+            <a href="index.html" class="logo" aria-label="VELORA Home">
                 VELORA
             </a>
 
@@ -48,7 +49,7 @@
                 class="menu-toggle"
                 id="menuToggle"
                 type="button"
-                aria-label="Open navigation menu"
+                aria-label="Toggle navigation"
                 aria-expanded="false"
                 aria-controls="mainNav"
             >
@@ -68,23 +69,21 @@
 
                 <a href="contact.html">Contact</a>
 
-            </nav>
-
-            <div class="header-actions">
-
-                <a href="cart.html" class="cart-link" aria-label="Shopping bag">
+                <a href="cart.html" class="nav-cart">
                     Bag
                     <span id="cartCount" class="cart-count">0</span>
                 </a>
 
-            </div>
+            </nav>
 
         </div>
 
     </header>
 
 
-    <!-- MAIN CONTENT -->
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
     <main>
 
 
@@ -95,7 +94,10 @@
 
                 <p class="eyebrow">THE WORLD OF VELORA</p>
 
-                <h1>Beyond Fashion.<br>A Statement of Identity.</h1>
+                <h1>
+                    Beyond Fashion.<br>
+                    A Statement of Identity.
+                </h1>
 
                 <p>
                     We believe luxury is more than what you wear.
@@ -103,11 +105,12 @@
                     through the world and how you define your own elegance.
                 </p>
 
-                <a href="shop.html" class="button button-primary">
+                <a href="shop.html" class="btn btn-primary">
                     Explore Our Collection
                 </a>
 
             </div>
+
 
             <div class="about-hero-image">
 
@@ -115,6 +118,7 @@
                     src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=85"
                     alt="Fashion editorial representing contemporary luxury and personal style"
                     loading="eager"
+                    fetchpriority="high"
                 >
 
             </div>
@@ -122,10 +126,12 @@
         </section>
 
 
-        <!-- BRAND STORY -->
+        <!-- =================================================
+             BRAND STORY
+             ================================================= -->
         <section class="section about-story">
 
-            <div class="about-story-layout">
+            <div class="container about-story-layout">
 
                 <div class="about-story-heading">
 
@@ -134,6 +140,7 @@
                     <h2>A Different Perspective on Luxury.</h2>
 
                 </div>
+
 
                 <div class="about-story-text">
 
@@ -173,7 +180,9 @@
         </section>
 
 
-        <!-- EDITORIAL IMAGE -->
+        <!-- =================================================
+             EDITORIAL IMAGE
+             ================================================= -->
         <section class="about-editorial-image">
 
             <img
@@ -193,151 +202,166 @@
         </section>
 
 
-        <!-- MISSION AND VISION -->
+        <!-- =================================================
+             MISSION AND VISION
+             ================================================= -->
         <section class="section about-purpose">
 
-            <div class="section-heading">
+            <div class="container">
 
-                <p class="eyebrow">WHAT DEFINES US</p>
+                <div class="section-heading">
 
-                <h2>Our Purpose</h2>
+                    <p class="eyebrow">WHAT DEFINES US</p>
 
-                <p>
-                    A vision shaped by elegance, individuality
-                    and thoughtful design.
-                </p>
-
-            </div>
-
-            <div class="purpose-grid">
-
-                <article class="purpose-card">
-
-                    <span class="purpose-number">01</span>
-
-                    <h3>Our Mission</h3>
+                    <h2>Our Purpose</h2>
 
                     <p>
-                        To provide a refined fashion and lifestyle
-                        destination that inspires personal expression,
-                        confidence and timeless style through
-                        thoughtfully curated collections.
+                        A vision shaped by elegance, individuality
+                        and thoughtful design.
                     </p>
 
-                </article>
+                </div>
 
 
-                <article class="purpose-card">
+                <div class="purpose-grid">
 
-                    <span class="purpose-number">02</span>
+                    <article class="purpose-card">
 
-                    <h3>Our Vision</h3>
+                        <span class="purpose-number">01</span>
 
-                    <p>
-                        To become a recognised contemporary luxury
-                        destination where style, individuality
-                        and an elevated shopping experience
-                        come together.
-                    </p>
+                        <h3>Our Mission</h3>
 
-                </article>
+                        <p>
+                            To provide a refined fashion and lifestyle
+                            destination that inspires personal expression,
+                            confidence and timeless style through
+                            thoughtfully curated collections.
+                        </p>
+
+                    </article>
+
+
+                    <article class="purpose-card">
+
+                        <span class="purpose-number">02</span>
+
+                        <h3>Our Vision</h3>
+
+                        <p>
+                            To become a recognised contemporary luxury
+                            destination where style, individuality
+                            and an elevated shopping experience
+                            come together.
+                        </p>
+
+                    </article>
+
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- BRAND VALUES -->
+        <!-- =================================================
+             BRAND VALUES
+             ================================================= -->
         <section class="section about-values">
 
-            <div class="section-heading">
+            <div class="container">
 
-                <p class="eyebrow">THE VELORA STANDARD</p>
+                <div class="section-heading">
 
-                <h2>Values That Shape Our World</h2>
+                    <p class="eyebrow">THE VELORA STANDARD</p>
 
-                <p>
-                    Every detail reflects the principles
-                    that define our identity.
-                </p>
-
-            </div>
-
-
-            <div class="values-grid">
-
-                <article class="value-card">
-
-                    <div class="value-icon" aria-hidden="true">
-                        01
-                    </div>
-
-                    <h3>Timeless Elegance</h3>
+                    <h2>Values That Shape Our World</h2>
 
                     <p>
-                        We celebrate enduring style that remains
-                        meaningful beyond passing trends.
+                        Every detail reflects the principles
+                        that define our identity.
                     </p>
 
-                </article>
+                </div>
 
 
-                <article class="value-card">
+                <div class="values-grid">
 
-                    <div class="value-icon" aria-hidden="true">
-                        02
-                    </div>
+                    <article class="value-card">
 
-                    <h3>Individuality</h3>
+                        <div class="value-icon" aria-hidden="true">
+                            01
+                        </div>
 
-                    <p>
-                        We believe personal style should reflect
-                        character, creativity and confidence.
-                    </p>
+                        <h3>Timeless Elegance</h3>
 
-                </article>
+                        <p>
+                            We celebrate enduring style that remains
+                            meaningful beyond passing trends.
+                        </p>
 
-
-                <article class="value-card">
-
-                    <div class="value-icon" aria-hidden="true">
-                        03
-                    </div>
-
-                    <h3>Thoughtful Design</h3>
-
-                    <p>
-                        We value refined presentation,
-                        considered details and purposeful aesthetics.
-                    </p>
-
-                </article>
+                    </article>
 
 
-                <article class="value-card">
+                    <article class="value-card">
 
-                    <div class="value-icon" aria-hidden="true">
-                        04
-                    </div>
+                        <div class="value-icon" aria-hidden="true">
+                            02
+                        </div>
 
-                    <h3>Elevated Experience</h3>
+                        <h3>Individuality</h3>
 
-                    <p>
-                        We aim to make discovering and exploring
-                        our collection feel intuitive and inspiring.
-                    </p>
+                        <p>
+                            We believe personal style should reflect
+                            character, creativity and confidence.
+                        </p>
 
-                </article>
+                    </article>
+
+
+                    <article class="value-card">
+
+                        <div class="value-icon" aria-hidden="true">
+                            03
+                        </div>
+
+                        <h3>Thoughtful Design</h3>
+
+                        <p>
+                            We value refined presentation,
+                            considered details and purposeful aesthetics.
+                        </p>
+
+                    </article>
+
+
+                    <article class="value-card">
+
+                        <div class="value-icon" aria-hidden="true">
+                            04
+                        </div>
+
+                        <h3>Elevated Experience</h3>
+
+                        <p>
+                            We aim to make discovering and exploring
+                            our collection feel intuitive and inspiring.
+                        </p>
+
+                    </article>
+
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- BRAND STATEMENT -->
+        <!-- =================================================
+             BRAND STATEMENT
+             ================================================= -->
         <section class="about-brand-statement">
 
-            <div class="brand-statement-content">
+            <div class="container brand-statement-content">
 
                 <p class="eyebrow">THE VELORA BELIEF</p>
 
@@ -351,7 +375,7 @@
                     Make it unmistakably yours.
                 </p>
 
-                <a href="shop.html" class="button button-light">
+                <a href="shop.html" class="btn btn-light">
                     Discover VELORA
                 </a>
 
@@ -360,23 +384,29 @@
         </section>
 
 
-        <!-- COLLECTION CTA -->
+        <!-- =================================================
+             COLLECTION CTA
+             ================================================= -->
         <section class="section about-cta">
 
-            <div class="section-heading">
+            <div class="container">
 
-                <p class="eyebrow">YOUR STYLE. YOUR STORY.</p>
+                <div class="section-heading">
 
-                <h2>Find Pieces That Speak to You.</h2>
+                    <p class="eyebrow">YOUR STYLE. YOUR STORY.</p>
 
-                <p>
-                    Explore our curated world of fashion,
-                    accessories and contemporary lifestyle.
-                </p>
+                    <h2>Find Pieces That Speak to You.</h2>
 
-                <a href="shop.html" class="button button-primary">
-                    Shop the Collection
-                </a>
+                    <p>
+                        Explore our curated world of fashion,
+                        accessories and contemporary lifestyle.
+                    </p>
+
+                    <a href="shop.html" class="btn btn-primary">
+                        Shop the Collection
+                    </a>
+
+                </div>
 
             </div>
 
@@ -385,20 +415,22 @@
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- =====================================================
+         SHARED SITE FOOTER
+         ===================================================== -->
     <footer class="site-footer">
 
-        <div class="footer-main">
+        <div class="container footer-main">
+
 
             <div class="footer-brand">
 
-                <a href="index.html" class="footer-logo">
+                <a href="index.html" class="logo footer-logo">
                     VELORA
                 </a>
 
                 <p>
-                    A refined destination for luxury fashion
-                    and contemporary living.
+                    Luxury fashion and lifestyle, thoughtfully redefined.
                 </p>
 
             </div>
@@ -409,11 +441,8 @@
                 <h3>Explore</h3>
 
                 <a href="index.html">Home</a>
-
                 <a href="shop.html">Shop Collection</a>
-
                 <a href="about.html">Our Story</a>
-
                 <a href="contact.html">Contact</a>
 
             </div>
@@ -424,12 +453,11 @@
                 <h3>Collections</h3>
 
                 <a href="shop.html?category=Clothing">Clothing</a>
-
                 <a href="shop.html?category=Handbags">Handbags</a>
-
-                <a href="shop.html?category=Footwear">Footwear</a>
-
+                <a href="shop.html?category=Shoes">Shoes</a>
                 <a href="shop.html?category=Watches">Watches</a>
+                <a href="shop.html?category=Accessories">Accessories</a>
+                <a href="shop.html?category=Beauty">Beauty</a>
 
             </div>
 
@@ -439,25 +467,23 @@
                 <h3>Customer Care</h3>
 
                 <a href="contact.html">Contact Us</a>
-
                 <a href="cart.html">Shopping Bag</a>
-
-                <a href="contact.html#faq">FAQs</a>
+                <a href="checkout.html">Checkout</a>
 
             </div>
 
         </div>
 
 
-        <div class="footer-bottom">
+        <div class="container footer-bottom">
 
             <p>
-                &copy; <span id="currentYear">2026</span> VELORA.
-                All rights reserved.
+                © <span id="currentYear">2026</span>
+                VELORA. All rights reserved.
             </p>
 
             <p>
-                A world of timeless elegance.
+                Luxury, Redefined.
             </p>
 
         </div>
@@ -465,20 +491,13 @@
     </footer>
 
 
-    <!-- ACCESSIBLE JAVASCRIPT MESSAGE -->
+    <!-- SHARED ACCESSIBLE NOTIFICATION -->
     <div
         id="veloraMessage"
-        class="velora-message"
+        class="site-message"
         role="status"
         aria-live="polite"
     ></div>
-
-
-    <!-- FOOTER YEAR -->
-    <script>
-        document.getElementById("currentYear").textContent =
-            new Date().getFullYear();
-    </script>
 
 </body>
 </html>
