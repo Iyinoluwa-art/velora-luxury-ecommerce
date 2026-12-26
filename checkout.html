@@ -6,28 +6,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Checkout | VELORA Luxury</title>
-    <meta name="description" content="Review your VELORA shopping selection and enter your customer details to continue your luxury shopping experience.">
+
+    <meta
+        name="description"
+        content="Review your VELORA shopping selection and provide your customer details to continue."
+    >
 
     <meta name="theme-color" content="#f8f6f1">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
     <link rel="stylesheet" href="style.css">
-
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Announcement Bar -->
+    <!-- =====================================================
+         ANNOUNCEMENT BAR
+         ===================================================== -->
     <div class="announcement-bar">
         Discover timeless luxury with VELORA.
     </div>
 
-    <!-- Header -->
+
+    <!-- =====================================================
+         SITE HEADER
+         ===================================================== -->
     <header class="site-header">
         <div class="container header-inner">
 
@@ -38,6 +49,7 @@
             <button
                 class="menu-toggle"
                 id="menuToggle"
+                type="button"
                 aria-label="Toggle navigation"
                 aria-expanded="false"
                 aria-controls="mainNav"
@@ -46,129 +58,216 @@
                 <span></span>
             </button>
 
-            <nav class="main-nav" id="mainNav">
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+
                 <a href="index.html">Home</a>
                 <a href="shop.html">Shop</a>
                 <a href="about.html">Our Story</a>
                 <a href="contact.html">Contact</a>
+
                 <a href="cart.html" class="nav-cart">
-                    Bag <span id="cartCount" class="cart-count">0</span>
+                    Bag
+                    <span id="cartCount" class="cart-count">0</span>
                 </a>
+
             </nav>
 
         </div>
     </header>
 
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
     <main>
 
-        <!-- Checkout Hero -->
+        <!-- CHECKOUT HERO -->
         <section class="page-hero">
             <div class="container">
+
                 <p class="eyebrow">YOUR VELORA EXPERIENCE</p>
+
                 <h1>Checkout</h1>
+
                 <p class="page-description">
                     Review your selection and provide your details to continue.
                 </p>
+
             </div>
         </section>
 
-        <!-- Checkout Content -->
+
+        <!-- =================================================
+             CHECKOUT SECTION
+             ================================================= -->
         <section class="checkout-section section-padding">
+
             <div class="container checkout-layout">
 
-                <!-- Customer Details -->
+
+                <!-- CUSTOMER INFORMATION -->
                 <div class="checkout-main">
 
                     <div class="section-heading">
+
                         <h2>Customer Information</h2>
+
                         <p>
                             Please provide the details required for your order.
                         </p>
+
                     </div>
 
-                    <form id="checkoutForm" class="checkout-form">
 
+                    <!--
+                        IMPORTANT:
+                        Keep checkoutForm and its input IDs unchanged.
+                        They are connection points for script.js.
+                    -->
+                    <form
+                        id="checkoutForm"
+                        class="checkout-form"
+                        autocomplete="on"
+                    >
+
+                        <!-- FULL NAME -->
                         <div class="form-group">
-                            <label for="checkoutName">Full Name</label>
+
+                            <label for="checkoutName">
+                                Full Name
+                            </label>
+
                             <input
                                 type="text"
                                 id="checkoutName"
                                 name="name"
                                 autocomplete="name"
                                 placeholder="Enter your full name"
+                                maxlength="100"
                                 required
                             >
+
                         </div>
 
+
+                        <!-- EMAIL -->
                         <div class="form-group">
-                            <label for="checkoutEmail">Email Address</label>
+
+                            <label for="checkoutEmail">
+                                Email Address
+                            </label>
+
                             <input
                                 type="email"
                                 id="checkoutEmail"
                                 name="email"
                                 autocomplete="email"
                                 placeholder="you@example.com"
+                                maxlength="150"
                                 required
                             >
+
                         </div>
 
+
+                        <!-- PHONE -->
                         <div class="form-group">
-                            <label for="checkoutPhone">Phone Number</label>
+
+                            <label for="checkoutPhone">
+                                Phone Number
+                            </label>
+
                             <input
                                 type="tel"
                                 id="checkoutPhone"
                                 name="phone"
                                 autocomplete="tel"
                                 placeholder="Enter your phone number"
+                                maxlength="25"
                                 required
                             >
+
                         </div>
 
+
+                        <!-- DELIVERY ADDRESS -->
                         <div class="form-group">
-                            <label for="checkoutAddress">Delivery Address</label>
+
+                            <label for="checkoutAddress">
+                                Delivery Address
+                            </label>
+
                             <textarea
                                 id="checkoutAddress"
                                 name="address"
                                 rows="3"
                                 autocomplete="street-address"
                                 placeholder="Enter your complete delivery address"
+                                maxlength="500"
                                 required
                             ></textarea>
+
                         </div>
 
+
+                        <!-- CITY -->
                         <div class="form-group">
-                            <label for="checkoutCity">City or Town</label>
+
+                            <label for="checkoutCity">
+                                City or Town
+                            </label>
+
                             <input
                                 type="text"
                                 id="checkoutCity"
                                 name="city"
                                 autocomplete="address-level2"
                                 placeholder="Enter your city or town"
+                                maxlength="100"
                                 required
                             >
+
                         </div>
 
+
+                        <!-- STATE -->
                         <div class="form-group">
-                            <label for="checkoutState">State</label>
+
+                            <label for="checkoutState">
+                                State or Region
+                            </label>
+
                             <input
                                 type="text"
                                 id="checkoutState"
                                 name="state"
                                 autocomplete="address-level1"
-                                placeholder="Enter your state"
+                                placeholder="Enter your state or region"
+                                maxlength="100"
                                 required
                             >
+
                         </div>
 
+
+                        <!-- COUNTRY -->
                         <div class="form-group">
-                            <label for="checkoutCountry">Country</label>
+
+                            <label for="checkoutCountry">
+                                Country
+                            </label>
+
                             <select
                                 id="checkoutCountry"
                                 name="country"
                                 autocomplete="country-name"
                                 required
                             >
-                                <option value="">Select your country</option>
+
+                                <option value="">
+                                    Select your country
+                                </option>
+
                                 <option value="Nigeria">Nigeria</option>
                                 <option value="Ghana">Ghana</option>
                                 <option value="Kenya">Kenya</option>
@@ -176,35 +275,62 @@
                                 <option value="United Kingdom">United Kingdom</option>
                                 <option value="United States">United States</option>
                                 <option value="Other">Other</option>
+
                             </select>
+
                         </div>
 
+
+                        <!-- OPTIONAL NOTES -->
                         <div class="form-group">
-                            <label for="checkoutNotes">Additional Information (Optional)</label>
+
+                            <label for="checkoutNotes">
+                                Additional Information (Optional)
+                            </label>
+
                             <textarea
                                 id="checkoutNotes"
                                 name="notes"
                                 rows="3"
                                 placeholder="Any delivery instructions or additional information?"
+                                maxlength="500"
                             ></textarea>
+
                         </div>
 
+
+                        <!-- DEMONSTRATION NOTICE -->
                         <div class="checkout-notice">
-                            <span class="notice-icon">✧</span>
+
+                            <span class="notice-icon" aria-hidden="true">
+                                ✧
+                            </span>
+
                             <div>
-                                <h3>Order Confirmation</h3>
+
+                                <h3>Demo Checkout</h3>
+
                                 <p>
                                     This checkout is currently a demonstration.
-                                    No payment will be collected and no real order
-                                    will be placed through this page.
+                                    No payment will be collected and no real
+                                    order will be placed through this page.
                                 </p>
+
                             </div>
+
                         </div>
 
-                        <button type="submit" class="btn btn-primary btn-full">
+
+                        <!-- SUBMIT -->
+                        <button
+                            type="submit"
+                            class="btn btn-primary btn-full"
+                        >
                             Continue with Demo Checkout
                         </button>
 
+
+                        <!-- FORM RESPONSE -->
                         <p
                             id="checkoutMessage"
                             class="form-message"
@@ -216,91 +342,160 @@
 
                 </div>
 
-                <!-- Order Summary -->
-                <aside class="checkout-summary">
 
-                    <h2>Order Summary</h2>
+                <!-- =================================================
+                     ORDER SUMMARY
+                     Keep the total IDs for script.js.
+                     ================================================= -->
+                <aside
+                    class="checkout-summary"
+                    aria-labelledby="checkoutSummaryTitle"
+                >
+
+                    <h2 id="checkoutSummaryTitle">
+                        Order Summary
+                    </h2>
 
                     <p class="checkout-summary-description">
                         Your selected VELORA pieces.
                     </p>
 
-                    <div class="checkout-total-row">
-                        <span>Order Subtotal</span>
-                        <strong id="checkoutTotal">₦0</strong>
-                    </div>
 
                     <div class="checkout-total-row">
-                        <span>Delivery</span>
-                        <span>To be confirmed</span>
+
+                        <span>Order Subtotal</span>
+
+                        <strong id="checkoutTotal">₦0</strong>
+
                     </div>
+
+
+                    <div class="checkout-total-row">
+
+                        <span>Delivery</span>
+
+                        <span>To be confirmed</span>
+
+                    </div>
+
 
                     <div class="checkout-total-row checkout-grand-total">
+
                         <span>Total</span>
+
                         <strong id="checkoutGrandTotal">₦0</strong>
+
                     </div>
 
+
                     <p class="summary-note">
-                        Delivery costs and order arrangements will be confirmed separately.
+                        Delivery costs and order arrangements will be
+                        confirmed separately.
                     </p>
 
-                    <a href="cart.html" class="btn btn-outline btn-full">
+
+                    <a
+                        href="cart.html"
+                        class="btn btn-outline btn-full"
+                    >
                         Return to Shopping Bag
                     </a>
 
-                    <a href="shop.html" class="text-link checkout-continue">
+
+                    <a
+                        href="shop.html"
+                        class="text-link checkout-continue"
+                    >
                         Continue Shopping
                     </a>
 
+
                     <div class="checkout-assurance">
-                        <span>◇</span>
+
+                        <span aria-hidden="true">◇</span>
+
                         <p>
                             A considered collection.
                             An exceptional experience.
                         </p>
+
                     </div>
 
                 </aside>
 
             </div>
+
         </section>
 
     </main>
 
-    <!-- Footer -->
+
+    <!-- =====================================================
+         SITE FOOTER
+         ===================================================== -->
     <footer class="site-footer">
+
         <div class="container footer-main">
 
+
             <div class="footer-brand">
-                <a href="index.html" class="logo footer-logo">VELORA</a>
+
+                <a href="index.html" class="logo footer-logo">
+                    VELORA
+                </a>
+
                 <p>
                     Luxury fashion and lifestyle, thoughtfully redefined.
                 </p>
+
             </div>
 
+
             <div class="footer-links">
+
                 <h3>Explore</h3>
+
                 <a href="shop.html">Shop Collection</a>
                 <a href="about.html">Our Story</a>
                 <a href="contact.html">Contact Us</a>
+
             </div>
 
+
             <div class="footer-links">
+
                 <h3>Your Experience</h3>
+
                 <a href="cart.html">Shopping Bag</a>
                 <a href="checkout.html">Checkout</a>
                 <a href="index.html#newsletter">Newsletter</a>
+
             </div>
 
         </div>
 
+
         <div class="container footer-bottom">
-            <p>© <span id="currentYear">2026</span> VELORA. All rights reserved.</p>
+
+            <p>
+                © <span id="currentYear">2026</span>
+                VELORA. All rights reserved.
+            </p>
+
             <p>Luxury, Redefined.</p>
+
         </div>
+
     </footer>
 
-    <div id="veloraMessage" class="site-message" role="status" aria-live="polite"></div>
+
+    <!-- SHARED NOTIFICATION AREA -->
+    <div
+        id="veloraMessage"
+        class="site-message"
+        role="status"
+        aria-live="polite"
+    ></div>
 
 </body>
 </html>
